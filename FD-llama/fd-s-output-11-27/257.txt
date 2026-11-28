@@ -1,0 +1,864 @@
+INFO     planner time limit: None
+INFO     planner memory limit: None
+
+INFO     Running search (release).
+INFO     search stdin: /sharedscratch/mz93/FD-5/sas/257.sas
+INFO     search time limit: None
+INFO     search memory limit: None
+INFO     search command line string: /home/mz93/Beluga-AI-Challenge/fast-downward-26.6/builds/release/bin/downward --search --if-unit-cost 'let(hlm,landmark_sum(lm_reasonable_orders_hps(lm_rhw()),pref=true),let(hff,ff(),iterated([lazy_greedy([hff,hlm],preferred=[hff,hlm]),lazy_wastar([hff,hlm],preferred=[hff,hlm],w=5),lazy_wastar([hff,hlm],preferred=[hff,hlm],w=3),lazy_wastar([hff,hlm],preferred=[hff,hlm],w=2),lazy_wastar([hff,hlm],preferred=[hff,hlm],w=1)],repeat_last=true)))' --if-non-unit-cost 'let(hlm1,eval_modify_costs(landmark_sum(lm_reasonable_orders_hps(lm_rhw()),pref=true),cost_type=one),let(hff1,eval_modify_costs(ff(),cost_type=one),let(hlm2,eval_modify_costs(landmark_sum(lm_reasonable_orders_hps(lm_rhw()),pref=true),cost_type=plusone),let(hff2,eval_modify_costs(ff(),cost_type=plusone),iterated([lazy_greedy([hff1,hlm1],preferred=[hff1,hlm1],cost_type=one,reopen_closed=false),lazy_greedy([hff2,hlm2],preferred=[hff2,hlm2],reopen_closed=false),lazy_wastar([hff2,hlm2],preferred=[hff2,hlm2],w=5),lazy_wastar([hff2,hlm2],preferred=[hff2,hlm2],w=3),lazy_wastar([hff2,hlm2],preferred=[hff2,hlm2],w=2),lazy_wastar([hff2,hlm2],preferred=[hff2,hlm2],w=1)],repeat_last=true)))))' --always --internal-plan-file ../fd-plans-11-27/257 < /sharedscratch/mz93/FD-5/sas/257.sas
+[t=0.000198s, 9748 KB] Search code revision: 5d8640f-dirty
+[t=0.000389s, 9748 KB] reading input...
+[t=1.688620s, 119496 KB] done reading input!
+[t=1.693619s, 119892 KB] Building successor generator... done!
+[t=1.871592s, 158016 KB] peak memory difference for successor generator creation: 38124 KB
+[t=1.871710s, 158016 KB] time for successor generation creation: 0.164260s
+[t=1.874145s, 158016 KB] Variables: 909
+[t=1.874235s, 158016 KB] FactPairs: 2183
+[t=1.874258s, 158016 KB] Bytes per state: 128
+[t=1.986143s, 247652 KB] Simplifying 1524948 unary operators... done! [1524948 unary operators]
+[t=7.870368s, 380884 KB] time to simplify: 5.884408s
+[t=7.907110s, 380884 KB] Initializing additive heuristic...
+[t=7.907273s, 380884 KB] Initializing FF heuristic...
+[t=7.907327s, 380884 KB] Initializing landmark sum heuristic...
+[t=7.907355s, 380884 KB] Generating landmark graph...
+[t=7.975333s, 380884 KB] Building a landmark graph with reasonable orders.
+[t=8.037588s, 380884 KB] Initializing Exploration...
+[t=8.223916s, 416384 KB] Generating landmarks using the RPG/SAS+ approach
+[t=51.538316s, 431312 KB] Landmarks generation time: 43.562969s
+[t=51.538526s, 431312 KB] Discovered 240 landmarks, of which 21 are disjunctive and 0 are conjunctive.
+[t=51.538555s, 431312 KB] There are 3771 landmark orderings.
+[t=51.538584s, 431312 KB] approx. reasonable orders
+[t=51.875470s, 431312 KB] Landmarks generation time: 43.968203s
+[t=51.875633s, 431312 KB] Discovered 240 landmarks, of which 21 are disjunctive and 0 are conjunctive.
+[t=51.875657s, 431312 KB] There are 3775 landmark orderings.
+[t=51.875683s, 431312 KB] Landmark graph generation time: 43.968347s
+[t=51.875708s, 431312 KB] Landmark graph contains 240 landmarks, of which 21 are disjunctive and 0 are conjunctive.
+[t=51.875731s, 431312 KB] Landmark graph contains 3775 orderings.
+[t=52.092069s, 431312 KB] Building successor generator... done!
+[t=52.092376s, 431312 KB] peak memory difference for successor generator creation: 0 KB
+[t=52.092401s, 431312 KB] time for successor generation creation: 0.000002s
+[t=52.095818s, 431312 KB] Variables: 909
+[t=52.095901s, 431312 KB] FactPairs: 2183
+[t=52.095924s, 431312 KB] Bytes per state: 128
+[t=52.096005s, 431312 KB] Starting search: lazy_greedy
+[t=52.096033s, 431312 KB] Conducting lazy best first search, (real) bound = 2147483647
+[t=52.149575s, 431312 KB] WARNING: overflow on h^add! Costs clamped to 100000000
+[t=52.150690s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 126
+[t=52.150801s, 431312 KB] New best heuristic value for ff: 139
+[t=52.150835s, 431312 KB] g=0, 1 evaluated, 0 expanded
+[t=52.150923s, 431312 KB] Initial heuristic value for landmark_sum_heuristic: 126
+[t=52.150946s, 431312 KB] Initial heuristic value for ff: 139
+[t=52.210600s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 125
+[t=52.210763s, 431312 KB] New best heuristic value for ff: 131
+[t=52.210786s, 431312 KB] g=1, 2 evaluated, 1 expanded
+[t=52.266152s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 123
+[t=52.266303s, 431312 KB] g=2, 3 evaluated, 2 expanded
+[t=52.321752s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 122
+[t=52.321905s, 431312 KB] New best heuristic value for ff: 129
+[t=52.321928s, 431312 KB] g=3, 4 evaluated, 3 expanded
+[t=52.492242s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 121
+[t=52.492452s, 431312 KB] New best heuristic value for ff: 119
+[t=52.492476s, 431312 KB] g=4, 7 evaluated, 6 expanded
+[t=52.549031s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 120
+[t=52.549184s, 431312 KB] g=5, 8 evaluated, 7 expanded
+[t=52.602843s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 119
+[t=52.602991s, 431312 KB] g=6, 9 evaluated, 8 expanded
+[t=52.718743s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 117
+[t=52.718911s, 431312 KB] g=7, 11 evaluated, 10 expanded
+[t=53.154669s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 116
+[t=53.154851s, 431312 KB] New best heuristic value for ff: 117
+[t=53.154876s, 431312 KB] g=8, 19 evaluated, 18 expanded
+[t=53.212420s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 115
+[t=53.212575s, 431312 KB] g=9, 20 evaluated, 19 expanded
+[t=53.489380s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 114
+[t=53.489653s, 431312 KB] g=10, 25 evaluated, 24 expanded
+[t=53.552271s, 431312 KB] New best heuristic value for ff: 114
+[t=53.552443s, 431312 KB] g=9, 26 evaluated, 25 expanded
+[t=53.830738s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 113
+[t=53.830884s, 431312 KB] g=11, 31 evaluated, 30 expanded
+[t=54.169480s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 112
+[t=54.169643s, 431312 KB] g=12, 37 evaluated, 36 expanded
+[t=54.225647s, 431312 KB] New best heuristic value for ff: 110
+[t=54.225808s, 431312 KB] g=11, 38 evaluated, 37 expanded
+[t=54.494827s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 111
+[t=54.494992s, 431312 KB] g=13, 43 evaluated, 42 expanded
+[t=54.869348s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 110
+[t=54.869511s, 431312 KB] g=14, 50 evaluated, 49 expanded
+[t=55.198548s, 431312 KB] New best heuristic value for ff: 107
+[t=55.198730s, 431312 KB] g=15, 56 evaluated, 55 expanded
+[t=55.251063s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 108
+[t=55.251240s, 431312 KB] g=15, 57 evaluated, 56 expanded
+[t=56.413574s, 431312 KB] New best heuristic value for ff: 105
+[t=56.413769s, 431312 KB] g=17, 78 evaluated, 77 expanded
+[t=56.528883s, 431312 KB] New best heuristic value for ff: 104
+[t=56.529046s, 431312 KB] g=18, 80 evaluated, 79 expanded
+[t=56.875255s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 107
+[t=56.875424s, 431312 KB] g=19, 86 evaluated, 85 expanded
+[t=57.371877s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 106
+[t=57.372067s, 431312 KB] g=20, 95 evaluated, 94 expanded
+[t=57.918892s, 431312 KB] New best heuristic value for ff: 103
+[t=57.919053s, 431312 KB] g=19, 105 evaluated, 104 expanded
+[t=58.999183s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 105
+[t=58.999379s, 431312 KB] g=22, 124 evaluated, 123 expanded
+[t=59.562490s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 104
+[t=59.562659s, 431312 KB] g=24, 134 evaluated, 133 expanded
+[t=60.012831s, 431312 KB] New best heuristic value for ff: 101
+[t=60.012981s, 431312 KB] g=25, 142 evaluated, 141 expanded
+[t=60.558731s, 431312 KB] New best heuristic value for ff: 99
+[t=60.558922s, 431312 KB] g=27, 152 evaluated, 151 expanded
+[t=69.470358s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 103
+[t=69.470551s, 431312 KB] g=31, 311 evaluated, 310 expanded
+[t=69.851490s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 102
+[t=69.851667s, 431312 KB] g=32, 318 evaluated, 317 expanded
+[t=73.863811s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 100
+[t=73.863990s, 431312 KB] g=35, 391 evaluated, 390 expanded
+[t=74.020618s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 99
+[t=74.020836s, 431312 KB] g=36, 394 evaluated, 393 expanded
+[t=76.480896s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 98
+[t=76.481080s, 431312 KB] g=39, 438 evaluated, 437 expanded
+[t=76.634756s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 97
+[t=76.634919s, 431312 KB] g=40, 441 evaluated, 440 expanded
+[t=78.706182s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 96
+[t=78.706353s, 431312 KB] g=43, 480 evaluated, 479 expanded
+[t=79.295030s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 95
+[t=79.295222s, 431312 KB] g=44, 491 evaluated, 490 expanded
+[t=79.660358s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 93
+[t=79.660541s, 431312 KB] g=45, 498 evaluated, 497 expanded
+[t=79.710771s, 431312 KB] New best heuristic value for ff: 97
+[t=79.710918s, 431312 KB] g=46, 499 evaluated, 498 expanded
+[t=79.761512s, 431312 KB] New best heuristic value for ff: 95
+[t=79.761665s, 431312 KB] g=47, 500 evaluated, 499 expanded
+[t=80.345994s, 431312 KB] New best heuristic value for ff: 91
+[t=80.346170s, 431312 KB] g=48, 511 evaluated, 510 expanded
+[t=80.448213s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 92
+[t=80.448401s, 431312 KB] g=49, 513 evaluated, 512 expanded
+[t=80.989858s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 91
+[t=80.990032s, 431312 KB] g=50, 523 evaluated, 522 expanded
+[t=81.460936s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 90
+[t=81.461126s, 431312 KB] g=51, 532 evaluated, 531 expanded
+[t=81.882912s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 89
+[t=81.883103s, 431312 KB] g=52, 540 evaluated, 539 expanded
+[t=82.363030s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 88
+[t=82.363218s, 431312 KB] g=53, 549 evaluated, 548 expanded
+[t=82.886973s, 431312 KB] New best heuristic value for ff: 88
+[t=82.887201s, 431312 KB] g=54, 559 evaluated, 558 expanded
+[t=82.945726s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 87
+[t=82.945901s, 431312 KB] g=54, 560 evaluated, 559 expanded
+[t=83.588316s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 86
+[t=83.588501s, 431312 KB] g=55, 572 evaluated, 571 expanded
+[t=84.112126s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 85
+[t=84.112296s, 431312 KB] g=56, 582 evaluated, 581 expanded
+[t=84.632527s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 84
+[t=84.632695s, 431312 KB] g=57, 592 evaluated, 591 expanded
+[t=85.278036s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 83
+[t=85.278233s, 431312 KB] g=58, 604 evaluated, 603 expanded
+[t=85.491429s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 82
+[t=85.491609s, 431312 KB] g=59, 608 evaluated, 607 expanded
+[t=86.428419s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 81
+[t=86.428611s, 431312 KB] g=61, 625 evaluated, 624 expanded
+[t=86.917128s, 431312 KB] New best heuristic value for ff: 87
+[t=86.917311s, 431312 KB] g=62, 634 evaluated, 633 expanded
+[t=87.306371s, 431312 KB] New best heuristic value for ff: 85
+[t=87.306539s, 431312 KB] g=63, 641 evaluated, 640 expanded
+[t=88.076084s, 431312 KB] New best heuristic value for ff: 84
+[t=88.076274s, 431312 KB] g=64, 655 evaluated, 654 expanded
+[t=89.242470s, 431312 KB] New best heuristic value for ff: 82
+[t=89.242663s, 431312 KB] g=66, 676 evaluated, 675 expanded
+[t=89.461826s, 431312 KB] New best heuristic value for ff: 80
+[t=89.462019s, 431312 KB] g=67, 680 evaluated, 679 expanded
+[t=89.731027s, 431312 KB] New best heuristic value for ff: 79
+[t=89.731236s, 431312 KB] g=68, 685 evaluated, 684 expanded
+[t=90.063881s, 431312 KB] New best heuristic value for ff: 76
+[t=90.064099s, 431312 KB] g=69, 691 evaluated, 690 expanded
+[t=91.337602s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 80
+[t=91.337789s, 431312 KB] g=72, 714 evaluated, 713 expanded
+[t=91.623232s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 78
+[t=91.623419s, 431312 KB] New best heuristic value for ff: 75
+[t=91.623446s, 431312 KB] g=73, 719 evaluated, 718 expanded
+[t=91.842663s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 77
+[t=91.842861s, 431312 KB] g=74, 723 evaluated, 722 expanded
+[t=93.697907s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 76
+[t=93.698112s, 431312 KB] g=76, 756 evaluated, 755 expanded
+[t=94.036586s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 75
+[t=94.036766s, 431312 KB] g=77, 762 evaluated, 761 expanded
+[t=95.917303s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 74
+[t=95.917476s, 431312 KB] g=79, 796 evaluated, 795 expanded
+[t=98.202696s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 73
+[t=98.202902s, 431312 KB] g=82, 838 evaluated, 837 expanded
+[t=104.569189s, 431312 KB] New best heuristic value for ff: 74
+[t=104.569394s, 431312 KB] g=83, 955 evaluated, 954 expanded
+[t=118.320453s, 431312 KB] New best heuristic value for ff: 73
+[t=118.320660s, 431312 KB] g=81, 1204 evaluated, 1203 expanded
+[t=137.065232s, 431312 KB] New best heuristic value for ff: 71
+[t=137.065441s, 431312 KB] g=81, 1536 evaluated, 1535 expanded
+[t=144.870425s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 72
+[t=144.870634s, 431312 KB] g=84, 1673 evaluated, 1672 expanded
+[t=145.213759s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 71
+[t=145.213952s, 431312 KB] g=85, 1679 evaluated, 1678 expanded
+[t=147.422146s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 70
+[t=147.422328s, 431312 KB] g=88, 1718 evaluated, 1717 expanded
+[t=206.232862s, 431312 KB] New best heuristic value for ff: 69
+[t=206.233133s, 431312 KB] g=97, 2759 evaluated, 2758 expanded
+[t=209.124463s, 431312 KB] New best heuristic value for ff: 67
+[t=209.124663s, 431312 KB] g=102, 2812 evaluated, 2811 expanded
+[t=209.339621s, 431312 KB] New best heuristic value for ff: 66
+[t=209.339778s, 431312 KB] g=103, 2816 evaluated, 2815 expanded
+[t=209.501644s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 69
+[t=209.501825s, 431312 KB] g=104, 2819 evaluated, 2818 expanded
+[t=211.082630s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 68
+[t=211.082800s, 431312 KB] g=107, 2849 evaluated, 2848 expanded
+[t=211.240286s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 67
+[t=211.240441s, 431312 KB] g=108, 2852 evaluated, 2851 expanded
+[t=211.457070s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 66
+[t=211.457264s, 431312 KB] g=108, 2856 evaluated, 2855 expanded
+[t=211.561818s, 431312 KB] New best heuristic value for ff: 64
+[t=211.561989s, 431312 KB] g=108, 2858 evaluated, 2857 expanded
+[t=213.113181s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 65
+[t=213.113356s, 431312 KB] g=111, 2888 evaluated, 2887 expanded
+[t=216.308458s, 431312 KB] New best heuristic value for ff: 62
+[t=216.308657s, 431312 KB] g=111, 2949 evaluated, 2948 expanded
+[t=252.824767s, 431312 KB] New best heuristic value for ff: 61
+[t=252.824992s, 431312 KB] g=119, 3641 evaluated, 3640 expanded
+[t=277.638687s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 64
+[t=277.638901s, 431312 KB] g=135, 4108 evaluated, 4107 expanded
+[t=353.580284s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 63
+[t=353.580521s, 431312 KB] g=127, 5435 evaluated, 5434 expanded
+[t=355.166057s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 62
+[t=355.166293s, 431312 KB] g=130, 5462 evaluated, 5461 expanded
+[t=355.984404s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 60
+[t=355.984600s, 431312 KB] g=133, 5476 evaluated, 5475 expanded
+[t=357.319287s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 59
+[t=357.319480s, 431312 KB] g=136, 5499 evaluated, 5498 expanded
+[t=357.373041s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 58
+[t=357.373196s, 431312 KB] New best heuristic value for ff: 59
+[t=357.373221s, 431312 KB] g=137, 5500 evaluated, 5499 expanded
+[t=357.539426s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 57
+[t=357.539621s, 431312 KB] New best heuristic value for ff: 58
+[t=357.539646s, 431312 KB] g=138, 5503 evaluated, 5502 expanded
+[t=357.596656s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 56
+[t=357.596822s, 431312 KB] g=139, 5504 evaluated, 5503 expanded
+[t=357.652682s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 55
+[t=357.652867s, 431312 KB] g=140, 5505 evaluated, 5504 expanded
+[t=357.767117s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 54
+[t=357.767335s, 431312 KB] New best heuristic value for ff: 54
+[t=357.767361s, 431312 KB] g=141, 5507 evaluated, 5506 expanded
+[t=357.827445s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 53
+[t=357.827622s, 431312 KB] g=142, 5508 evaluated, 5507 expanded
+[t=357.890263s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 52
+[t=357.890415s, 431312 KB] g=143, 5509 evaluated, 5508 expanded
+[t=358.112469s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 51
+[t=358.112653s, 431312 KB] g=144, 5513 evaluated, 5512 expanded
+[t=358.239889s, 431312 KB] New best heuristic value for ff: 48
+[t=358.240069s, 431312 KB] g=145, 5515 evaluated, 5514 expanded
+[t=358.295356s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 50
+[t=358.295515s, 431312 KB] g=145, 5516 evaluated, 5515 expanded
+[t=358.595050s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 48
+[t=358.595227s, 431312 KB] g=146, 5521 evaluated, 5520 expanded
+[t=358.824328s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 47
+[t=358.824493s, 431312 KB] g=147, 5525 evaluated, 5524 expanded
+[t=359.270781s, 431312 KB] New best heuristic value for ff: 47
+[t=359.270953s, 431312 KB] g=147, 5533 evaluated, 5532 expanded
+[t=359.894548s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 46
+[t=359.894747s, 431312 KB] g=149, 5544 evaluated, 5543 expanded
+[t=360.282812s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 45
+[t=360.282972s, 431312 KB] g=150, 5551 evaluated, 5550 expanded
+[t=368.186013s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 44
+[t=368.186334s, 431312 KB] g=155, 5692 evaluated, 5691 expanded
+[t=372.349211s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 43
+[t=372.349476s, 431312 KB] g=160, 5768 evaluated, 5767 expanded
+[t=372.404514s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 42
+[t=372.404665s, 431312 KB] g=161, 5769 evaluated, 5768 expanded
+[t=373.600177s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 41
+[t=373.600346s, 431312 KB] g=163, 5791 evaluated, 5790 expanded
+[t=374.561330s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 40
+[t=374.561503s, 431312 KB] g=166, 5809 evaluated, 5808 expanded
+[t=374.883258s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 39
+[t=374.883447s, 431312 KB] g=167, 5815 evaluated, 5814 expanded
+[t=375.324950s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 38
+[t=375.325183s, 431312 KB] New best heuristic value for ff: 44
+[t=375.325210s, 431312 KB] g=168, 5823 evaluated, 5822 expanded
+[t=375.384084s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 37
+[t=375.384239s, 431312 KB] g=169, 5824 evaluated, 5823 expanded
+[t=375.659897s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 36
+[t=375.660079s, 431312 KB] New best heuristic value for ff: 43
+[t=375.660105s, 431312 KB] g=170, 5829 evaluated, 5828 expanded
+[t=375.713864s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 35
+[t=375.714026s, 431312 KB] g=171, 5830 evaluated, 5829 expanded
+[t=375.766762s, 431312 KB] New best heuristic value for ff: 42
+[t=375.766940s, 431312 KB] g=171, 5831 evaluated, 5830 expanded
+[t=376.281168s, 431312 KB] New best heuristic value for ff: 39
+[t=376.281357s, 431312 KB] g=171, 5841 evaluated, 5840 expanded
+[t=377.147788s, 431312 KB] New best heuristic value for ff: 37
+[t=377.147985s, 431312 KB] g=173, 5857 evaluated, 5856 expanded
+[t=384.153872s, 431312 KB] New best heuristic value for ff: 36
+[t=384.154081s, 431312 KB] g=183, 5987 evaluated, 5986 expanded
+[t=384.738865s, 431312 KB] New best heuristic value for ff: 35
+[t=384.739100s, 431312 KB] g=185, 5998 evaluated, 5997 expanded
+[t=384.958082s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 34
+[t=384.958269s, 431312 KB] g=186, 6002 evaluated, 6001 expanded
+[t=385.224676s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 33
+[t=385.224870s, 431312 KB] New best heuristic value for ff: 34
+[t=385.224894s, 431312 KB] g=187, 6007 evaluated, 6006 expanded
+[t=385.390072s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 32
+[t=385.390234s, 431312 KB] New best heuristic value for ff: 33
+[t=385.390257s, 431312 KB] g=188, 6010 evaluated, 6009 expanded
+[t=385.556044s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 31
+[t=385.556211s, 431312 KB] New best heuristic value for ff: 32
+[t=385.556235s, 431312 KB] g=189, 6013 evaluated, 6012 expanded
+[t=386.180471s, 431312 KB] New best heuristic value for ff: 31
+[t=386.180664s, 431312 KB] g=192, 6025 evaluated, 6024 expanded
+[t=387.225339s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 29
+[t=387.225542s, 431312 KB] g=193, 6045 evaluated, 6044 expanded
+[t=387.333857s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 28
+[t=387.334007s, 431312 KB] g=194, 6047 evaluated, 6046 expanded
+[t=394.038324s, 431312 KB] New best heuristic value for ff: 30
+[t=394.038529s, 431312 KB] g=199, 6175 evaluated, 6174 expanded
+[t=420.681886s, 431312 KB] New best heuristic value for ff: 29
+[t=420.682158s, 431312 KB] g=212, 6684 evaluated, 6683 expanded
+[t=556.446536s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 27
+[t=556.446720s, 431312 KB] g=211, 10627 evaluated, 10626 expanded
+[t=556.504667s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 26
+[t=556.504812s, 431312 KB] g=212, 10630 evaluated, 10629 expanded
+[t=556.660633s, 431312 KB] New best heuristic value for ff: 28
+[t=556.660784s, 431312 KB] g=212, 10638 evaluated, 10637 expanded
+[t=556.969676s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 25
+[t=556.969834s, 431312 KB] g=214, 10654 evaluated, 10653 expanded
+[t=557.105601s, 431312 KB] New best heuristic value for ff: 27
+[t=557.105751s, 431312 KB] g=214, 10661 evaluated, 10660 expanded
+[t=573.629661s, 431312 KB] New best heuristic value for ff: 26
+[t=573.629870s, 431312 KB] g=223, 11522 evaluated, 11521 expanded
+[t=573.763593s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 24
+[t=573.763768s, 431312 KB] g=225, 11529 evaluated, 11528 expanded
+[t=574.045260s, 431312 KB] New best heuristic value for ff: 25
+[t=574.045438s, 431312 KB] g=226, 11544 evaluated, 11543 expanded
+[t=574.641316s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 22
+[t=574.641489s, 431312 KB] g=228, 11576 evaluated, 11575 expanded
+[t=574.660285s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 21
+[t=574.660426s, 431312 KB] g=229, 11577 evaluated, 11576 expanded
+[t=575.633959s, 431312 KB] New best heuristic value for ff: 24
+[t=575.634145s, 431312 KB] g=231, 11629 evaluated, 11628 expanded
+[t=580.096085s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 19
+[t=580.096285s, 431312 KB] g=242, 11869 evaluated, 11868 expanded
+[t=580.189778s, 431312 KB] New best heuristic value for ff: 23
+[t=580.189945s, 431312 KB] g=244, 11874 evaluated, 11873 expanded
+[t=580.208541s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 18
+[t=580.208684s, 431312 KB] New best heuristic value for ff: 22
+[t=580.208707s, 431312 KB] g=245, 11875 evaluated, 11874 expanded
+[t=580.393148s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 17
+[t=580.393314s, 431312 KB] g=247, 11885 evaluated, 11884 expanded
+[t=581.199883s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 16
+[t=581.200067s, 431312 KB] g=252, 11929 evaluated, 11928 expanded
+[t=581.274334s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 15
+[t=581.274492s, 431312 KB] g=253, 11933 evaluated, 11932 expanded
+[t=581.383105s, 431312 KB] New best heuristic value for ff: 20
+[t=581.383273s, 431312 KB] g=254, 11939 evaluated, 11938 expanded
+[t=581.455570s, 431312 KB] New best heuristic value for ff: 19
+[t=581.455734s, 431312 KB] g=255, 11943 evaluated, 11942 expanded
+[t=581.474136s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 14
+[t=581.474273s, 431312 KB] g=256, 11944 evaluated, 11943 expanded
+[t=581.737810s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 13
+[t=581.737991s, 431312 KB] g=258, 11959 evaluated, 11958 expanded
+[t=581.785004s, 431312 KB] New best heuristic value for ff: 18
+[t=581.785171s, 431312 KB] g=258, 11962 evaluated, 11961 expanded
+[t=581.795904s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 12
+[t=581.796042s, 431312 KB] New best heuristic value for ff: 13
+[t=581.796064s, 431312 KB] g=259, 11963 evaluated, 11962 expanded
+[t=581.806620s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 11
+[t=581.806755s, 431312 KB] g=260, 11964 evaluated, 11963 expanded
+[t=581.838272s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 10
+[t=581.838413s, 431312 KB] g=261, 11967 evaluated, 11966 expanded
+[t=581.848496s, 431312 KB] New best heuristic value for ff: 12
+[t=581.848632s, 431312 KB] g=262, 11968 evaluated, 11967 expanded
+[t=581.879319s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 9
+[t=581.879482s, 431312 KB] g=262, 11971 evaluated, 11970 expanded
+[t=581.889646s, 431312 KB] New best heuristic value for ff: 11
+[t=581.889783s, 431312 KB] g=263, 11972 evaluated, 11971 expanded
+[t=581.909558s, 431312 KB] New best heuristic value for ff: 10
+[t=581.909699s, 431312 KB] g=264, 11974 evaluated, 11973 expanded
+[t=581.920558s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 8
+[t=581.920692s, 431312 KB] g=263, 11975 evaluated, 11974 expanded
+[t=581.961559s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 7
+[t=581.961701s, 431312 KB] g=264, 11979 evaluated, 11978 expanded
+[t=581.971917s, 431312 KB] New best heuristic value for ff: 8
+[t=581.972076s, 431312 KB] g=266, 11980 evaluated, 11979 expanded
+[t=581.992814s, 431312 KB] New best heuristic value for ff: 7
+[t=581.992956s, 431312 KB] g=267, 11982 evaluated, 11981 expanded
+[t=582.012189s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 6
+[t=582.012328s, 431312 KB] New best heuristic value for ff: 6
+[t=582.012350s, 431312 KB] g=268, 11984 evaluated, 11983 expanded
+[t=582.021031s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 5
+[t=582.021161s, 431312 KB] New best heuristic value for ff: 5
+[t=582.021183s, 431312 KB] g=269, 11985 evaluated, 11984 expanded
+[t=582.029521s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 4
+[t=582.029648s, 431312 KB] g=270, 11986 evaluated, 11985 expanded
+[t=582.046080s, 431312 KB] New best heuristic value for ff: 4
+[t=582.046219s, 431312 KB] g=272, 11988 evaluated, 11987 expanded
+[t=582.054576s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 3
+[t=582.054704s, 431312 KB] g=271, 11989 evaluated, 11988 expanded
+[t=582.061270s, 431312 KB] New best heuristic value for ff: 3
+[t=582.061397s, 431312 KB] g=273, 11990 evaluated, 11989 expanded
+[t=582.077316s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 2
+[t=582.077478s, 431312 KB] g=274, 11992 evaluated, 11991 expanded
+[t=582.085570s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 1
+[t=582.085703s, 431312 KB] g=275, 11993 evaluated, 11992 expanded
+[t=582.093477s, 431312 KB] New best heuristic value for ff: 2
+[t=582.093605s, 431312 KB] g=274, 11994 evaluated, 11993 expanded
+[t=582.138256s, 431312 KB] New best heuristic value for ff: 1
+[t=582.138399s, 431312 KB] g=278, 12000 evaluated, 11999 expanded
+[t=582.140358s, 431312 KB] Solution found!
+[t=582.140457s, 431312 KB] Actual search time: 530.044378s
+pick-up-rack jig0001 factory_trailer_1 rack01 fside bside n11 n26 n37 (1)
+deliver-to-hangar jig0001 jig0003 factory_trailer_1 hangar1 pl1 n11 n08 (1)
+pick-up-rack jig0002 factory_trailer_1 rack02 fside bside n18 n12 n30 (1)
+unload-beluga jig0003 jig0004 beluga_trailer_1 beluga1 (1)
+put-down-rack jig0003 beluga_trailer_1 rack02 bside n18 n30 n12 (1)
+pick-up-rack jig0003 factory_trailer_2 rack02 fside bside n18 n12 n30 (1)
+deliver-to-hangar jig0003 jig0007 factory_trailer_2 hangar2 pl1 n18 n09 (1)
+unload-beluga jig0004 dummy-jig beluga_trailer_1 beluga1 (1)
+put-down-rack jig0004 beluga_trailer_1 rack02 bside n18 n30 n12 (1)
+pick-up-rack jig0004 factory_trailer_2 rack02 fside bside n18 n12 n30 (1)
+beluga-complete beluga1 beluga2 (1)
+unload-beluga jig0005 dummy-jig beluga_trailer_1 beluga2 (1)
+put-down-rack jig0005 beluga_trailer_1 rack02 bside n18 n30 n12 (1)
+beluga-complete beluga2 beluga3 (1)
+unload-beluga jig0006 dummy-jig beluga_trailer_1 beluga3 (1)
+put-down-rack jig0002 factory_trailer_1 rack00 fside n18 n35 n17 (1)
+get-from-hangar jig0001 hangar1 factory_trailer_1 (1)
+stack-rack jig0001 jig0002 factory_trailer_1 rack00 fside bside n08 n17 n09 (1)
+deliver-to-hangar jig0004 jig0002 factory_trailer_2 hangar1 pl0 n18 n09 (1)
+pick-up-rack jig0005 factory_trailer_1 rack02 fside bside n18 n12 n30 (1)
+put-down-rack jig0006 beluga_trailer_1 rack02 bside n11 n30 n19 (1)
+pick-up-rack jig0006 factory_trailer_2 rack02 fside bside n11 n19 n30 (1)
+unstack-rack jig0002 jig0001 beluga_trailer_2 rack00 bside fside n18 n09 n27 (1)
+pick-up-rack jig0001 beluga_trailer_1 rack00 bside fside n08 n27 n35 (1)
+put-down-rack jig0002 beluga_trailer_2 rack00 bside n18 n35 n17 (1)
+stack-rack jig0006 jig0002 factory_trailer_2 rack00 fside bside n11 n17 n06 (1)
+get-from-hangar jig0004 hangar1 factory_trailer_2 (1)
+put-down-rack jig0004 factory_trailer_2 rack01 fside n09 n37 n28 (1)
+unstack-rack jig0006 jig0002 factory_trailer_2 rack00 fside bside n11 n06 n17 (1)
+pick-up-rack jig0004 beluga_trailer_2 rack01 bside fside n09 n28 n37 (1)
+load-beluga jig0004 typec dummy-type beluga3 beluga_trailer_2 slot0 dummy-slot (1)
+beluga-complete beluga3 beluga4 (1)
+put-down-rack jig0006 factory_trailer_2 rack01 fside n11 n37 n26 (1)
+pick-up-rack jig0002 factory_trailer_2 rack00 fside bside n18 n17 n35 (1)
+deliver-to-hangar jig0002 jig0005 factory_trailer_2 hangar1 pl0 n18 n09 (1)
+pick-up-rack jig0006 factory_trailer_2 rack01 fside bside n11 n26 n37 (1)
+put-down-rack jig0006 factory_trailer_2 rack00 fside n11 n35 n24 (1)
+get-from-hangar jig0002 hangar1 factory_trailer_2 (1)
+deliver-to-hangar jig0005 jig0012 factory_trailer_1 hangar1 pl0 n18 n09 (1)
+pick-up-rack jig0006 factory_trailer_1 rack00 fside bside n11 n24 n35 (1)
+put-down-rack jig0002 factory_trailer_2 rack00 fside n09 n35 n26 (1)
+pick-up-rack jig0002 beluga_trailer_2 rack00 bside fside n09 n26 n35 (1)
+load-beluga jig0002 typec dummy-type beluga4 beluga_trailer_2 slot0 dummy-slot (1)
+beluga-complete beluga4 beluga5 (1)
+unload-beluga jig0007 dummy-jig beluga_trailer_2 beluga5 (1)
+load-beluga jig0001 typeb dummy-type beluga5 beluga_trailer_1 slot0 dummy-slot (1)
+put-down-rack jig0006 factory_trailer_1 rack00 fside n11 n35 n24 (1)
+beluga-complete beluga5 beluga6 (1)
+pick-up-rack jig0006 factory_trailer_1 rack00 fside bside n11 n24 n35 (1)
+unload-beluga jig0008 jig0009 beluga_trailer_1 beluga6 (1)
+put-down-rack jig0008 beluga_trailer_1 rack02 bside n04 n30 n26 (1)
+unload-beluga jig0009 jig0010 beluga_trailer_1 beluga6 (1)
+put-down-rack jig0009 beluga_trailer_1 rack00 bside n04 n35 n31 (1)
+unload-beluga jig0010 jig0011 beluga_trailer_1 beluga6 (1)
+put-down-rack jig0010 beluga_trailer_1 rack01 bside n04 n37 n33 (1)
+unload-beluga jig0011 jig0012 beluga_trailer_1 beluga6 (1)
+pick-up-rack jig0008 factory_trailer_2 rack02 fside bside n04 n26 n30 (1)
+put-down-rack jig0011 beluga_trailer_1 rack02 bside n04 n30 n26 (1)
+unload-beluga jig0012 jig0013 beluga_trailer_1 beluga6 (1)
+stack-rack jig0012 jig0011 beluga_trailer_1 rack02 bside fside n04 n26 n22 (1)
+unload-beluga jig0013 dummy-jig beluga_trailer_1 beluga6 (1)
+stack-rack jig0013 jig0012 beluga_trailer_1 rack02 bside fside n04 n22 n18 (1)
+stack-rack jig0008 jig0009 factory_trailer_2 rack00 fside bside n04 n31 n27 (1)
+get-from-hangar jig0005 hangar1 factory_trailer_2 (1)
+stack-rack jig0006 jig0008 factory_trailer_1 rack00 fside bside n11 n27 n16 (1)
+pick-up-rack jig0010 factory_trailer_1 rack01 fside bside n04 n33 n37 (1)
+put-down-rack jig0005 factory_trailer_2 rack01 fside n09 n37 n28 (1)
+pick-up-rack jig0005 beluga_trailer_1 rack01 bside fside n09 n28 n37 (1)
+stack-rack jig0005 jig0013 beluga_trailer_1 rack02 bside fside n09 n18 n09 (1)
+unstack-rack jig0011 jig0012 factory_trailer_2 rack02 fside bside n04 n09 n13 (1)
+stack-rack jig0010 jig0006 factory_trailer_1 rack00 fside bside n04 n16 n12 (1)
+unstack-rack jig0012 jig0013 factory_trailer_1 rack02 fside bside n04 n13 n17 (1)
+deliver-to-hangar jig0012 jig0009 factory_trailer_1 hangar1 pl0 n04 n04 (1)
+unstack-rack jig0009 jig0008 beluga_trailer_1 rack00 bside fside n04 n12 n16 (1)
+put-down-rack jig0009 beluga_trailer_1 rack01 bside n04 n37 n33 (1)
+pick-up-rack jig0009 factory_trailer_1 rack01 fside bside n04 n33 n37 (1)
+stack-rack jig0011 jig0013 factory_trailer_2 rack02 fside bside n04 n17 n13 (1)
+get-from-hangar jig0012 hangar1 factory_trailer_2 (1)
+deliver-to-hangar jig0009 jig0008 factory_trailer_1 hangar1 pl0 n04 n04 (1)
+unstack-rack jig0010 jig0006 factory_trailer_1 rack00 fside bside n04 n16 n20 (1)
+stack-rack jig0012 jig0006 factory_trailer_2 rack00 fside bside n04 n20 n16 (1)
+unstack-rack jig0011 jig0013 factory_trailer_2 rack02 fside bside n04 n13 n17 (1)
+unstack-rack jig0005 jig0013 beluga_trailer_1 rack02 bside fside n09 n17 n26 (1)
+load-beluga jig0005 typec dummy-type beluga6 beluga_trailer_1 slot0 dummy-slot (1)
+beluga-complete beluga6 beluga7 (1)
+put-down-rack jig0007 beluga_trailer_2 rack01 bside n25 n37 n12 (1)
+unstack-rack jig0008 jig0006 beluga_trailer_1 rack00 bside fside n04 n16 n20 (1)
+stack-rack jig0008 jig0007 beluga_trailer_1 rack01 bside fside n04 n12 n08 (1)
+unstack-rack jig0006 jig0012 beluga_trailer_1 rack00 bside fside n11 n20 n31 (1)
+pick-up-rack jig0012 beluga_trailer_2 rack00 bside fside n04 n31 n35 (1)
+stack-rack jig0012 jig0013 beluga_trailer_2 rack02 bside fside n04 n26 n22 (1)
+unstack-rack jig0008 jig0007 beluga_trailer_2 rack01 bside fside n04 n08 n12 (1)
+put-down-rack jig0008 beluga_trailer_2 rack00 bside n04 n35 n31 (1)
+pick-up-rack jig0007 beluga_trailer_2 rack01 bside fside n25 n12 n37 (1)
+stack-rack jig0006 jig0008 beluga_trailer_1 rack00 bside fside n11 n31 n20 (1)
+stack-rack jig0011 jig0013 factory_trailer_2 rack02 fside bside n04 n22 n18 (1)
+unstack-rack jig0012 jig0013 beluga_trailer_1 rack02 bside fside n04 n18 n22 (1)
+stack-rack jig0012 jig0006 beluga_trailer_1 rack00 bside fside n04 n20 n16 (1)
+get-from-hangar jig0003 hangar2 factory_trailer_2 (1)
+put-down-rack jig0003 factory_trailer_2 rack01 fside n09 n37 n28 (1)
+pick-up-rack jig0003 beluga_trailer_1 rack01 bside fside n09 n28 n37 (1)
+load-beluga jig0003 typec dummy-type beluga7 beluga_trailer_1 slot0 dummy-slot (1)
+beluga-complete beluga7 beluga8 (1)
+unstack-rack jig0011 jig0013 factory_trailer_2 rack02 fside bside n04 n22 n26 (1)
+stack-rack jig0010 jig0013 factory_trailer_1 rack02 fside bside n04 n26 n22 (1)
+unstack-rack jig0008 jig0006 factory_trailer_1 rack00 fside bside n04 n16 n20 (1)
+deliver-to-hangar jig0008 jig0015 factory_trailer_1 hangar2 pl0 n04 n04 (1)
+unstack-rack jig0010 jig0013 factory_trailer_1 rack02 fside bside n04 n22 n26 (1)
+put-down-rack jig0007 beluga_trailer_2 rack01 bside n25 n37 n12 (1)
+unstack-rack jig0012 jig0006 beluga_trailer_1 rack00 bside fside n04 n20 n24 (1)
+pick-up-rack jig0006 beluga_trailer_2 rack00 bside fside n11 n24 n35 (1)
+stack-rack jig0012 jig0013 beluga_trailer_1 rack02 bside fside n04 n26 n22 (1)
+pick-up-rack jig0007 beluga_trailer_1 rack01 bside fside n25 n12 n37 (1)
+put-down-rack jig0006 beluga_trailer_2 rack00 bside n11 n35 n24 (1)
+stack-rack jig0010 jig0006 factory_trailer_1 rack00 fside bside n04 n24 n20 (1)
+unstack-rack jig0013 jig0012 factory_trailer_1 rack02 fside bside n04 n22 n26 (1)
+stack-rack jig0011 jig0012 factory_trailer_2 rack02 fside bside n04 n26 n22 (1)
+unstack-rack jig0010 jig0006 factory_trailer_2 rack00 fside bside n04 n20 n24 (1)
+pick-up-rack jig0006 beluga_trailer_2 rack00 bside fside n11 n24 n35 (1)
+put-down-rack jig0007 beluga_trailer_1 rack00 bside n25 n35 n10 (1)
+stack-rack jig0010 jig0011 factory_trailer_2 rack02 fside bside n04 n22 n18 (1)
+stack-rack jig0013 jig0010 factory_trailer_1 rack02 fside bside n04 n18 n14 (1)
+get-from-hangar jig0009 hangar1 factory_trailer_1 (1)
+unstack-rack jig0013 jig0010 factory_trailer_2 rack02 fside bside n04 n14 n18 (1)
+stack-rack jig0009 jig0010 factory_trailer_1 rack02 fside bside n04 n18 n14 (1)
+pick-up-rack jig0007 factory_trailer_1 rack00 fside bside n25 n10 n35 (1)
+deliver-to-hangar jig0007 jig0006 factory_trailer_1 hangar1 pl1 n25 n18 (1)
+get-from-hangar jig0007 hangar1 factory_trailer_1 (1)
+put-down-rack jig0007 factory_trailer_1 rack00 fside n18 n35 n17 (1)
+pick-up-rack jig0007 beluga_trailer_1 rack00 bside fside n18 n17 n35 (1)
+put-down-rack jig0006 beluga_trailer_2 rack00 bside n11 n35 n24 (1)
+pick-up-rack jig0006 factory_trailer_1 rack00 fside bside n11 n24 n35 (1)
+deliver-to-hangar jig0006 jig0013 factory_trailer_1 hangar1 pl1 n11 n08 (1)
+get-from-hangar jig0006 hangar1 factory_trailer_1 (1)
+put-down-rack jig0006 factory_trailer_1 rack00 fside n08 n35 n27 (1)
+pick-up-rack jig0006 beluga_trailer_2 rack00 bside fside n08 n27 n35 (1)
+load-beluga jig0006 typeb dummy-type beluga8 beluga_trailer_2 slot0 dummy-slot (1)
+beluga-complete beluga8 beluga9 (1)
+load-beluga jig0007 typed dummy-type beluga9 beluga_trailer_1 slot0 dummy-slot (1)
+beluga-complete beluga9 beluga10 (1)
+unload-beluga jig0014 jig0015 beluga_trailer_1 beluga10 (1)
+put-down-rack jig0014 beluga_trailer_1 rack00 bside n18 n35 n17 (1)
+pick-up-rack jig0014 factory_trailer_1 rack00 fside bside n18 n17 n35 (1)
+unload-beluga jig0015 dummy-jig beluga_trailer_1 beluga10 (1)
+put-down-rack jig0015 beluga_trailer_1 rack00 bside n18 n35 n17 (1)
+deliver-to-hangar jig0013 jig0011 factory_trailer_2 hangar1 pl1 n04 n04 (1)
+pick-up-rack jig0015 factory_trailer_2 rack00 fside bside n18 n17 n35 (1)
+unstack-rack jig0012 jig0011 beluga_trailer_1 rack02 bside fside n04 n14 n18 (1)
+load-beluga jig0012 typea dummy-type beluga10 beluga_trailer_1 slot0 dummy-slot (1)
+beluga-complete beluga10 beluga11 (1)
+unstack-rack jig0011 jig0010 beluga_trailer_1 rack02 bside fside n04 n18 n22 (1)
+unstack-rack jig0010 jig0009 beluga_trailer_2 rack02 bside fside n04 n22 n26 (1)
+put-down-rack jig0010 beluga_trailer_2 rack01 bside n04 n37 n33 (1)
+pick-up-rack jig0009 beluga_trailer_2 rack02 bside fside n04 n26 n30 (1)
+load-beluga jig0009 typea typea beluga11 beluga_trailer_2 slot0 slot1 (1)
+pick-up-rack jig0010 beluga_trailer_2 rack01 bside fside n04 n33 n37 (1)
+put-down-rack jig0010 beluga_trailer_2 rack02 bside n04 n30 n26 (1)
+put-down-rack jig0014 factory_trailer_1 rack00 fside n18 n35 n17 (1)
+get-from-hangar jig0008 hangar2 factory_trailer_1 (1)
+deliver-to-hangar jig0015 jig0018 factory_trailer_2 hangar2 pl0 n18 n09 (1)
+pick-up-rack jig0014 factory_trailer_2 rack00 fside bside n18 n17 n35 (1)
+put-down-rack jig0008 factory_trailer_1 rack01 fside n04 n37 n33 (1)
+pick-up-rack jig0010 factory_trailer_1 rack02 fside bside n04 n26 n30 (1)
+put-down-rack jig0011 beluga_trailer_1 rack00 bside n04 n35 n31 (1)
+pick-up-rack jig0008 beluga_trailer_1 rack01 bside fside n04 n33 n37 (1)
+load-beluga jig0008 typea dummy-type beluga11 beluga_trailer_1 slot1 dummy-slot (1)
+beluga-complete beluga11 beluga12 (1)
+unload-beluga jig0016 jig0017 beluga_trailer_1 beluga12 (1)
+put-down-rack jig0016 beluga_trailer_1 rack02 bside n18 n30 n12 (1)
+unload-beluga jig0017 dummy-jig beluga_trailer_1 beluga12 (1)
+stack-rack jig0014 jig0011 factory_trailer_2 rack00 fside bside n18 n31 n13 (1)
+get-from-hangar jig0015 hangar2 factory_trailer_2 (1)
+stack-rack jig0015 jig0016 factory_trailer_2 rack02 fside bside n09 n12 n03 (1)
+unstack-rack jig0015 jig0016 factory_trailer_2 rack02 fside bside n09 n03 n12 (1)
+stack-rack jig0015 jig0014 factory_trailer_2 rack00 fside bside n09 n13 n04 (1)
+pick-up-rack jig0016 factory_trailer_2 rack02 fside bside n18 n12 n30 (1)
+put-down-rack jig0017 beluga_trailer_1 rack02 bside n18 n30 n12 (1)
+unstack-rack jig0011 jig0014 beluga_trailer_1 rack00 bside fside n04 n04 n08 (1)
+stack-rack jig0010 jig0015 factory_trailer_1 rack00 fside bside n04 n08 n04 (1)
+unstack-rack jig0014 jig0015 beluga_trailer_2 rack00 bside fside n18 n04 n22 (1)
+put-down-rack jig0014 beluga_trailer_2 rack01 bside n18 n37 n19 (1)
+pick-up-rack jig0014 factory_trailer_1 rack01 fside bside n18 n19 n37 (1)
+stack-rack jig0014 jig0010 factory_trailer_1 rack00 fside bside n18 n22 n04 (1)
+pick-up-rack jig0017 factory_trailer_1 rack02 fside bside n18 n12 n30 (1)
+unstack-rack jig0015 jig0010 beluga_trailer_2 rack00 bside fside n09 n04 n13 (1)
+load-beluga jig0015 typec dummy-type beluga12 beluga_trailer_2 slot0 dummy-slot (1)
+beluga-complete beluga12 beluga13 (1)
+unload-beluga jig0018 dummy-jig beluga_trailer_2 beluga13 (1)
+put-down-rack jig0018 beluga_trailer_2 rack02 bside n18 n30 n12 (1)
+put-down-rack jig0011 beluga_trailer_1 rack01 bside n04 n37 n33 (1)
+stack-rack jig0016 jig0011 factory_trailer_2 rack01 fside bside n18 n33 n15 (1)
+pick-up-rack jig0018 factory_trailer_2 rack02 fside bside n18 n12 n30 (1)
+deliver-to-hangar jig0018 jig0014 factory_trailer_2 hangar2 pl0 n18 n09 (1)
+unstack-rack jig0016 jig0011 factory_trailer_2 rack01 fside bside n18 n15 n33 (1)
+unstack-rack jig0010 jig0014 beluga_trailer_1 rack00 bside fside n04 n13 n17 (1)
+pick-up-rack jig0014 beluga_trailer_2 rack00 bside fside n18 n17 n35 (1)
+put-down-rack jig0010 beluga_trailer_1 rack00 bside n04 n35 n31 (1)
+stack-rack jig0014 jig0010 beluga_trailer_2 rack00 bside fside n18 n31 n13 (1)
+stack-rack jig0017 jig0011 factory_trailer_1 rack01 fside bside n18 n33 n15 (1)
+unstack-rack jig0014 jig0010 beluga_trailer_1 rack00 bside fside n18 n13 n31 (1)
+unstack-rack jig0011 jig0017 beluga_trailer_2 rack01 bside fside n04 n15 n19 (1)
+stack-rack jig0014 jig0017 beluga_trailer_1 rack01 bside fside n18 n19 n01 (1)
+pick-up-rack jig0010 factory_trailer_1 rack00 fside bside n04 n31 n35 (1)
+put-down-rack jig0011 beluga_trailer_2 rack00 bside n04 n35 n31 (1)
+put-down-rack jig0016 factory_trailer_2 rack02 fside n18 n30 n12 (1)
+unstack-rack jig0017 jig0014 factory_trailer_2 rack01 fside bside n18 n01 n19 (1)
+stack-rack jig0017 jig0011 factory_trailer_2 rack00 fside bside n18 n31 n13 (1)
+pick-up-rack jig0014 factory_trailer_2 rack01 fside bside n18 n19 n37 (1)
+stack-rack jig0010 jig0016 factory_trailer_1 rack02 fside bside n04 n12 n08 (1)
+get-from-hangar jig0018 hangar2 factory_trailer_1 (1)
+put-down-rack jig0018 factory_trailer_1 rack01 fside n09 n37 n28 (1)
+pick-up-rack jig0018 beluga_trailer_1 rack01 bside fside n09 n28 n37 (1)
+unstack-rack jig0017 jig0011 factory_trailer_1 rack00 fside bside n18 n13 n31 (1)
+deliver-to-hangar jig0014 jig0019 factory_trailer_2 hangar2 pl0 n18 n09 (1)
+unstack-rack jig0010 jig0016 factory_trailer_2 rack02 fside bside n04 n08 n12 (1)
+stack-rack jig0010 jig0011 factory_trailer_2 rack00 fside bside n04 n31 n27 (1)
+pick-up-rack jig0016 factory_trailer_2 rack02 fside bside n18 n12 n30 (1)
+put-down-rack jig0016 factory_trailer_2 rack01 fside n18 n37 n19 (1)
+stack-rack jig0017 jig0016 factory_trailer_1 rack01 fside bside n18 n19 n01 (1)
+get-from-hangar jig0013 hangar1 factory_trailer_1 (1)
+put-down-rack jig0013 factory_trailer_1 rack02 fside n04 n30 n26 (1)
+unstack-rack jig0017 jig0016 factory_trailer_1 rack01 fside bside n18 n01 n19 (1)
+pick-up-rack jig0013 beluga_trailer_2 rack02 bside fside n04 n26 n30 (1)
+load-beluga jig0013 typea typea beluga13 beluga_trailer_2 slot0 slot1 (1)
+unstack-rack jig0010 jig0011 factory_trailer_2 rack00 fside bside n04 n27 n31 (1)
+stack-rack jig0017 jig0016 factory_trailer_1 rack01 fside bside n18 n19 n01 (1)
+pick-up-rack jig0011 factory_trailer_1 rack00 fside bside n04 n31 n35 (1)
+deliver-to-hangar jig0011 jig0010 factory_trailer_1 hangar1 pl1 n04 n04 (1)
+unstack-rack jig0017 jig0016 factory_trailer_1 rack01 fside bside n18 n01 n19 (1)
+put-down-rack jig0010 factory_trailer_2 rack00 fside n04 n35 n31 (1)
+pick-up-rack jig0016 factory_trailer_2 rack01 fside bside n18 n19 n37 (1)
+pick-up-rack jig0010 beluga_trailer_2 rack00 bside fside n04 n31 n35 (1)
+put-down-rack jig0010 beluga_trailer_2 rack01 bside n04 n37 n33 (1)
+stack-rack jig0017 jig0010 factory_trailer_1 rack01 fside bside n18 n33 n15 (1)
+unstack-rack jig0010 jig0017 beluga_trailer_2 rack01 bside fside n04 n15 n19 (1)
+pick-up-rack jig0017 factory_trailer_1 rack01 fside bside n18 n19 n37 (1)
+put-down-rack jig0010 beluga_trailer_2 rack02 bside n04 n30 n26 (1)
+put-down-rack jig0016 factory_trailer_2 rack00 fside n18 n35 n17 (1)
+get-from-hangar jig0011 hangar1 factory_trailer_2 (1)
+stack-rack jig0011 jig0016 factory_trailer_2 rack00 fside bside n04 n17 n13 (1)
+pick-up-rack jig0010 factory_trailer_2 rack02 fside bside n04 n26 n30 (1)
+deliver-to-hangar jig0010 jig0016 factory_trailer_2 hangar1 pl1 n04 n04 (1)
+unstack-rack jig0016 jig0011 beluga_trailer_2 rack00 bside fside n18 n13 n31 (1)
+put-down-rack jig0016 beluga_trailer_2 rack01 bside n18 n37 n19 (1)
+pick-up-rack jig0016 factory_trailer_2 rack01 fside bside n18 n19 n37 (1)
+pick-up-rack jig0011 beluga_trailer_2 rack00 bside fside n04 n31 n35 (1)
+put-down-rack jig0016 factory_trailer_2 rack00 fside n18 n35 n17 (1)
+get-from-hangar jig0010 hangar1 factory_trailer_2 (1)
+put-down-rack jig0017 factory_trailer_1 rack01 fside n18 n37 n19 (1)
+pick-up-rack jig0016 factory_trailer_1 rack00 fside bside n18 n17 n35 (1)
+deliver-to-hangar jig0016 jig0017 factory_trailer_1 hangar1 pl1 n18 n09 (1)
+pick-up-rack jig0017 factory_trailer_1 rack01 fside bside n18 n19 n37 (1)
+load-beluga jig0011 typea typea beluga13 beluga_trailer_2 slot1 slot2 (1)
+put-down-rack jig0010 factory_trailer_2 rack00 fside n04 n35 n31 (1)
+get-from-hangar jig0014 hangar2 factory_trailer_2 (1)
+deliver-to-hangar jig0017 dummy-jig factory_trailer_1 hangar2 pl1 n18 n09 (1)
+pick-up-rack jig0010 beluga_trailer_2 rack00 bside fside n04 n31 n35 (1)
+load-beluga jig0010 typea dummy-type beluga13 beluga_trailer_2 slot2 dummy-slot (1)
+beluga-complete beluga13 beluga14 (1)
+load-beluga jig0018 typec dummy-type beluga14 beluga_trailer_1 slot0 dummy-slot (1)
+put-down-rack jig0014 factory_trailer_2 rack00 fside n09 n35 n26 (1)
+pick-up-rack jig0014 beluga_trailer_1 rack00 bside fside n09 n26 n35 (1)
+get-from-hangar jig0016 hangar1 factory_trailer_1 (1)
+beluga-complete beluga14 beluga15 (1)
+unload-beluga jig0019 dummy-jig beluga_trailer_2 beluga15 (1)
+put-down-rack jig0019 beluga_trailer_2 rack02 bside n25 n30 n05 (1)
+pick-up-rack jig0019 factory_trailer_2 rack02 fside bside n25 n05 n30 (1)
+deliver-to-hangar jig0019 dummy-jig factory_trailer_2 hangar1 pl0 n25 n18 (1)
+beluga-complete beluga15 beluga16 (1)
+load-beluga jig0014 typec dummy-type beluga16 beluga_trailer_1 slot0 dummy-slot (1)
+put-down-rack jig0016 factory_trailer_1 rack00 fside n09 n35 n26 (1)
+pick-up-rack jig0016 beluga_trailer_1 rack00 bside fside n09 n26 n35 (1)
+beluga-complete beluga16 beluga17 (1)
+load-beluga jig0016 typec typec beluga17 beluga_trailer_1 slot0 slot1 (1)
+unload-beluga jig0020 dummy-jig beluga_trailer_1 beluga17 (1)
+get-from-hangar jig0017 hangar2 factory_trailer_2 (1)
+put-down-rack jig0017 factory_trailer_2 rack00 fside n09 n35 n26 (1)
+pick-up-rack jig0017 beluga_trailer_2 rack00 bside fside n09 n26 n35 (1)
+load-beluga jig0017 typec dummy-type beluga17 beluga_trailer_2 slot1 dummy-slot (1)
+[t=582.144087s, 431312 KB] Plan length: 279 step(s).
+[t=582.144141s, 431312 KB] Plan cost: 279
+[t=582.144165s, 431312 KB] Expanded 12000 state(s).
+[t=582.144187s, 431312 KB] Reopened 0 state(s).
+[t=582.144208s, 431312 KB] Evaluated 12001 state(s).
+[t=582.144230s, 431312 KB] Evaluations: 24002
+[t=582.144251s, 431312 KB] Generated 128038 state(s).
+[t=582.144273s, 431312 KB] Dead ends: 0 state(s).
+[t=582.144295s, 431312 KB] Number of registered states: 12001
+[t=582.144316s, 431312 KB] Int hash set load factor: 12001/16384 = 0.732483
+[t=582.144339s, 431312 KB] Int hash set resizes: 14
+[t=582.145097s, 431312 KB] Best solution cost so far: 279
+[t=582.145157s, 431312 KB] Solution found - keep searching
+[t=582.145204s, 431312 KB] Building successor generator... done!
+[t=582.145263s, 431312 KB] peak memory difference for successor generator creation: 0 KB
+[t=582.145284s, 431312 KB] time for successor generation creation: 0.000001s
+[t=582.145918s, 431312 KB] Variables: 909
+[t=582.145959s, 431312 KB] FactPairs: 2183
+[t=582.145981s, 431312 KB] Bytes per state: 128
+[t=582.146011s, 431312 KB] Starting search: lazy_wastar
+[t=582.146034s, 431312 KB] Conducting lazy best first search, (real) bound = 279
+[t=582.171301s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 126
+[t=582.171448s, 431312 KB] New best heuristic value for ff: 134
+[t=582.171472s, 431312 KB] g=0, 1 evaluated, 0 expanded
+[t=582.171541s, 431312 KB] Initial heuristic value for landmark_sum_heuristic: 126
+[t=582.171563s, 431312 KB] Initial heuristic value for ff: 134
+[t=582.196326s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 125
+[t=582.196491s, 431312 KB] New best heuristic value for ff: 131
+[t=582.196516s, 431312 KB] g=1, 2 evaluated, 1 expanded
+[t=582.221421s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 123
+[t=582.221568s, 431312 KB] g=2, 3 evaluated, 2 expanded
+[t=582.246117s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 122
+[t=582.246258s, 431312 KB] New best heuristic value for ff: 129
+[t=582.246282s, 431312 KB] g=3, 4 evaluated, 3 expanded
+[t=582.320265s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 121
+[t=582.320431s, 431312 KB] New best heuristic value for ff: 119
+[t=582.320455s, 431312 KB] g=4, 7 evaluated, 6 expanded
+[t=582.345315s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 120
+[t=582.345458s, 431312 KB] g=5, 8 evaluated, 7 expanded
+[t=582.369303s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 119
+[t=582.369446s, 431312 KB] g=6, 9 evaluated, 8 expanded
+[t=582.417422s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 117
+[t=582.417567s, 431312 KB] g=7, 11 evaluated, 10 expanded
+[t=582.612602s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 116
+[t=582.612767s, 431312 KB] New best heuristic value for ff: 117
+[t=582.612791s, 431312 KB] g=8, 19 evaluated, 18 expanded
+[t=582.637019s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 115
+[t=582.637153s, 431312 KB] g=9, 20 evaluated, 19 expanded
+[t=582.745495s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 114
+[t=582.745637s, 431312 KB] g=10, 25 evaluated, 24 expanded
+[t=582.766762s, 431312 KB] New best heuristic value for ff: 114
+[t=582.766894s, 431312 KB] g=9, 26 evaluated, 25 expanded
+[t=582.872085s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 113
+[t=582.872231s, 431312 KB] g=11, 31 evaluated, 30 expanded
+[t=583.000202s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 112
+[t=583.000365s, 431312 KB] g=12, 37 evaluated, 36 expanded
+[t=583.021866s, 431312 KB] New best heuristic value for ff: 110
+[t=583.022033s, 431312 KB] g=11, 38 evaluated, 37 expanded
+[t=583.127819s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 111
+[t=583.127987s, 431312 KB] g=13, 43 evaluated, 42 expanded
+[t=583.276034s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 110
+[t=583.276201s, 431312 KB] g=14, 50 evaluated, 49 expanded
+[t=583.401577s, 431312 KB] New best heuristic value for ff: 107
+[t=583.401726s, 431312 KB] g=15, 56 evaluated, 55 expanded
+[t=583.422686s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 108
+[t=583.422845s, 431312 KB] g=15, 57 evaluated, 56 expanded
+[t=583.860141s, 431312 KB] New best heuristic value for ff: 105
+[t=583.860333s, 431312 KB] g=17, 78 evaluated, 77 expanded
+[t=583.902203s, 431312 KB] New best heuristic value for ff: 104
+[t=583.902344s, 431312 KB] g=18, 80 evaluated, 79 expanded
+[t=584.028543s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 107
+[t=584.028710s, 431312 KB] g=19, 86 evaluated, 85 expanded
+[t=584.218659s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 106
+[t=584.218830s, 431312 KB] g=20, 95 evaluated, 94 expanded
+[t=584.432174s, 431312 KB] New best heuristic value for ff: 103
+[t=584.432348s, 431312 KB] g=19, 105 evaluated, 104 expanded
+[t=584.838506s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 105
+[t=584.838663s, 431312 KB] g=22, 124 evaluated, 123 expanded
+[t=585.049047s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 104
+[t=585.049217s, 431312 KB] g=24, 134 evaluated, 133 expanded
+[t=585.218511s, 431312 KB] New best heuristic value for ff: 101
+[t=585.218677s, 431312 KB] g=25, 142 evaluated, 141 expanded
+[t=585.433712s, 431312 KB] New best heuristic value for ff: 99
+[t=585.433854s, 431312 KB] g=27, 152 evaluated, 151 expanded
+[t=591.214958s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 103
+[t=591.215156s, 431312 KB] g=30, 430 evaluated, 429 expanded, 9 reopened
+[t=591.403320s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 102
+[t=591.403473s, 431312 KB] g=31, 439 evaluated, 438 expanded, 9 reopened
+[t=593.572552s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 100
+[t=593.572738s, 431312 KB] g=35, 544 evaluated, 543 expanded, 12 reopened
+[t=593.634509s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 99
+[t=593.634656s, 431312 KB] New best heuristic value for ff: 98
+[t=593.634680s, 431312 KB] g=36, 547 evaluated, 546 expanded, 12 reopened
+[t=593.992086s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 98
+[t=593.992264s, 431312 KB] g=37, 564 evaluated, 563 expanded, 12 reopened
+[t=594.135070s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 97
+[t=594.135234s, 431312 KB] g=38, 571 evaluated, 570 expanded, 12 reopened
+[t=594.747700s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 96
+[t=594.747878s, 431312 KB] g=41, 604 evaluated, 603 expanded, 15 reopened
+[t=594.850887s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 95
+[t=594.851028s, 431312 KB] g=42, 609 evaluated, 608 expanded, 15 reopened
+[t=594.977082s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 93
+[t=594.977255s, 431312 KB] g=43, 615 evaluated, 614 expanded, 15 reopened
+[t=594.998015s, 431312 KB] New best heuristic value for ff: 96
+[t=594.998159s, 431312 KB] g=44, 616 evaluated, 615 expanded, 15 reopened
+[t=595.018962s, 431312 KB] New best heuristic value for ff: 94
+[t=595.019122s, 431312 KB] g=45, 617 evaluated, 616 expanded, 15 reopened
+[t=595.247999s, 431312 KB] New best heuristic value for ff: 90
+[t=595.248165s, 431312 KB] g=46, 628 evaluated, 627 expanded, 15 reopened
+[t=595.268697s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 92
+[t=595.268835s, 431312 KB] g=47, 629 evaluated, 628 expanded, 15 reopened
+[t=595.474817s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 91
+[t=595.474987s, 431312 KB] g=48, 639 evaluated, 638 expanded, 15 reopened
+[t=595.639999s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 90
+[t=595.640171s, 431312 KB] g=49, 647 evaluated, 646 expanded, 15 reopened
+[t=595.825674s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 89
+[t=595.825828s, 431312 KB] g=50, 656 evaluated, 655 expanded, 15 reopened
+[t=596.012382s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 88
+[t=596.012546s, 431312 KB] g=51, 665 evaluated, 664 expanded, 15 reopened
+[t=596.219913s, 431312 KB] New best heuristic value for ff: 89
+[t=596.220063s, 431312 KB] g=52, 675 evaluated, 674 expanded, 15 reopened
+[t=596.240846s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 87
+[t=596.240990s, 431312 KB] g=52, 676 evaluated, 675 expanded, 15 reopened
+[t=596.487921s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 86
+[t=596.488086s, 431312 KB] g=53, 688 evaluated, 687 expanded, 15 reopened
+[t=596.674402s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 85
+[t=596.674584s, 431312 KB] g=54, 697 evaluated, 696 expanded, 15 reopened
+[t=596.883558s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 84
+[t=596.883759s, 431312 KB] g=55, 707 evaluated, 706 expanded, 15 reopened
+[t=597.132775s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 83
+[t=597.132953s, 431312 KB] g=56, 719 evaluated, 718 expanded, 15 reopened
+[t=597.257288s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 82
+[t=597.257452s, 431312 KB] g=57, 725 evaluated, 724 expanded, 15 reopened
+[t=597.568926s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 81
+[t=597.569078s, 431312 KB] g=59, 740 evaluated, 739 expanded, 15 reopened
+[t=597.757204s, 431312 KB] New best heuristic value for ff: 86
+[t=597.757361s, 431312 KB] g=60, 749 evaluated, 748 expanded, 15 reopened
+[t=597.903543s, 431312 KB] New best heuristic value for ff: 84
+[t=597.903710s, 431312 KB] g=61, 756 evaluated, 755 expanded, 15 reopened
+[t=598.865155s, 431312 KB] New best heuristic value for ff: 80
+[t=598.865338s, 431312 KB] g=65, 802 evaluated, 801 expanded, 15 reopened
+[t=598.990837s, 431312 KB] New best heuristic value for ff: 78
+[t=598.990989s, 431312 KB] g=66, 808 evaluated, 807 expanded, 15 reopened
+[t=599.115683s, 431312 KB] New best heuristic value for ff: 76
+[t=599.115829s, 431312 KB] g=67, 814 evaluated, 813 expanded, 15 reopened
+[t=599.571538s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 80
+[t=599.571718s, 431312 KB] g=69, 836 evaluated, 835 expanded, 15 reopened
+[t=599.695098s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 79
+[t=599.695268s, 431312 KB] g=69, 842 evaluated, 841 expanded, 15 reopened
+[t=600.060038s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 78
+[t=600.060208s, 431312 KB] g=71, 860 evaluated, 859 expanded, 15 reopened
+[t=600.691498s, 431312 KB] New best heuristic value for ff: 75
+[t=600.691681s, 431312 KB] g=73, 892 evaluated, 891 expanded, 16 reopened
+[t=600.874721s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 76
+[t=600.874889s, 431312 KB] New best heuristic value for ff: 73
+[t=600.874915s, 431312 KB] g=74, 901 evaluated, 900 expanded, 16 reopened
+[t=600.935756s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 74
+[t=600.935925s, 431312 KB] g=75, 904 evaluated, 903 expanded, 16 reopened
+[t=601.300800s, 431312 KB] New best heuristic value for ff: 72
+[t=601.300974s, 431312 KB] g=77, 922 evaluated, 921 expanded, 16 reopened
+[t=601.401679s, 431312 KB] New best heuristic value for ff: 69
+[t=601.401845s, 431312 KB] g=78, 927 evaluated, 926 expanded, 16 reopened
+[t=601.541203s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 73
+[t=601.541371s, 431312 KB] g=79, 934 evaluated, 933 expanded, 16 reopened
+[t=601.639733s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 72
+[t=601.639900s, 431312 KB] g=80, 939 evaluated, 938 expanded, 16 reopened
+[t=602.446880s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 71
+[t=602.447039s, 431312 KB] g=83, 980 evaluated, 979 expanded, 16 reopened
+[t=606.092356s, 431312 KB] New best heuristic value for ff: 68
+[t=606.092540s, 431312 KB] g=88, 1166 evaluated, 1165 expanded, 17 reopened
+[t=606.861833s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 70
+[t=606.861992s, 431312 KB] g=83, 1206 evaluated, 1205 expanded, 18 reopened
+[t=606.979805s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 69
+[t=606.979972s, 431312 KB] g=84, 1212 evaluated, 1211 expanded, 18 reopened
+[t=607.882593s, 431312 KB] New best heuristic value for landmark_sum_heuristic: 68
+[t=607.882775s, 431312 KB] g=87, 1258 evaluated, 1257 expanded, 18 reopened

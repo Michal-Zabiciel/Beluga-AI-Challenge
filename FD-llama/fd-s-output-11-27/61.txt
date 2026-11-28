@@ -1,0 +1,31 @@
+INFO     planner time limit: None
+INFO     planner memory limit: None
+
+INFO     Running search (release).
+INFO     search stdin: /sharedscratch/mz93/FD-5/sas/61.sas
+INFO     search time limit: 3600s
+INFO     search memory limit: 15000 MB
+INFO     search command line string: /home/mz93/Beluga-AI-Challenge/fast-downward-26.6/builds/release/bin/downward --search --if-unit-cost 'let(hlm,landmark_sum(lm_reasonable_orders_hps(lm_rhw()),pref=true),let(hff,ff(),iterated([lazy_greedy([hff,hlm],preferred=[hff,hlm]),lazy_wastar([hff,hlm],preferred=[hff,hlm],w=5),lazy_wastar([hff,hlm],preferred=[hff,hlm],w=3),lazy_wastar([hff,hlm],preferred=[hff,hlm],w=2),lazy_wastar([hff,hlm],preferred=[hff,hlm],w=1)],repeat_last=true)))' --if-non-unit-cost 'let(hlm1,eval_modify_costs(landmark_sum(lm_reasonable_orders_hps(lm_rhw()),pref=true),cost_type=one),let(hff1,eval_modify_costs(ff(),cost_type=one),let(hlm2,eval_modify_costs(landmark_sum(lm_reasonable_orders_hps(lm_rhw()),pref=true),cost_type=plusone),let(hff2,eval_modify_costs(ff(),cost_type=plusone),iterated([lazy_greedy([hff1,hlm1],preferred=[hff1,hlm1],cost_type=one,reopen_closed=false),lazy_greedy([hff2,hlm2],preferred=[hff2,hlm2],reopen_closed=false),lazy_wastar([hff2,hlm2],preferred=[hff2,hlm2],w=5),lazy_wastar([hff2,hlm2],preferred=[hff2,hlm2],w=3),lazy_wastar([hff2,hlm2],preferred=[hff2,hlm2],w=2),lazy_wastar([hff2,hlm2],preferred=[hff2,hlm2],w=1)],repeat_last=true)))))' --always --internal-plan-file ../fd-plans-11-27/61 < /sharedscratch/mz93/FD-5/sas/61.sas
+[t=0.001279s, 9748 KB] Search code revision: 5d8640f-dirty
+[t=0.001279s, 9748 KB] reading input...
+[t=70.227581s, 4277768 KB] done reading input!
+[t=70.752948s, 4278516 KB] Building successor generator... done!
+[t=77.235947s, 5842472 KB] peak memory difference for successor generator creation: 1563956 KB
+[t=77.235947s, 5842472 KB] time for successor generation creation: 6.325495s
+[t=77.274807s, 5842472 KB] Variables: 16265
+[t=77.274807s, 5842472 KB] FactPairs: 35221
+[t=77.274807s, 5842472 KB] Bytes per state: 2092
+[t=81.126387s, 9290136 KB] Simplifying 59425494 unary operators... done! [59425494 unary operators]
+[t=295.737234s, 14530280 KB] time to simplify: 227.702937s
+[t=310.003820s, 14530280 KB] Initializing additive heuristic...
+[t=310.003820s, 14530280 KB] Initializing FF heuristic...
+[t=310.003820s, 14530280 KB] Initializing landmark sum heuristic...
+[t=310.003820s, 14530280 KB] Generating landmark graph...
+[t=311.296766s, 14530280 KB] Building a landmark graph with reasonable orders.
+[t=311.703090s, 14530280 KB] Initializing Exploration...
+Failed to allocate memory.
+Memory limit has been reached.
+search exit code: 22
+
+Driver aborting after search
+INFO     Planner time: 317.00s

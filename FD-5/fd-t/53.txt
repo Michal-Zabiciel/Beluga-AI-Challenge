@@ -1,0 +1,83 @@
+INFO     planner time limit: None
+INFO     planner memory limit: None
+
+INFO     Running translator.
+INFO     translator stdin: None
+INFO     translator time limit: 14000s
+INFO     translator memory limit: 200000 MB
+INFO     translator command line string: /usr/bin/python3 -m fast_downward.translate domain.pddl 53.pddl --sas-file /sharedscratch/mz93/FD-5/sas/53.sas
+Parsing...
+Parsing: [0.010s CPU, 0.055s wall-clock]
+Normalizing task... [0.000s CPU, 0.000s wall-clock]
+Instantiating...
+Generating Datalog program... [0.010s CPU, 0.003s wall-clock]
+Normalizing Datalog program...
+Normalizing Datalog program: [0.000s CPU, 0.006s wall-clock]
+Preparing model... [0.010s CPU, 0.009s wall-clock]
+Generated 150 rules.
+Computing model... [603.190s CPU, 604.854s wall-clock]
+55049883 relevant atoms
+17174499 auxiliary atoms
+72224382 final queue length
+319441257 total queue pushes
+Completing instantiation... [1904.080s CPU, 1910.460s wall-clock]
+Instantiating: [2530.480s CPU, 2538.604s wall-clock]
+Computing fact groups...
+Finding invariants...
+30 initial candidates
+Finding invariants: [80.210s CPU, 80.536s wall-clock]
+Checking invariant weight... [0.010s CPU, 0.001s wall-clock]
+Instantiating groups... [0.060s CPU, 0.058s wall-clock]
+Collecting mutex groups... [0.010s CPU, 0.008s wall-clock]
+Choosing groups...
+26591 uncovered facts
+Choosing groups: [0.010s CPU, 0.010s wall-clock]
+Building translation key... [0.060s CPU, 0.061s wall-clock]
+Computing fact groups: [80.540s CPU, 80.864s wall-clock]
+Building STRIPS to SAS dictionary... [0.020s CPU, 0.020s wall-clock]
+Building dictionary for full mutex groups... [0.020s CPU, 0.020s wall-clock]
+Building mutex information...
+Building mutex information: [0.020s CPU, 0.022s wall-clock]
+Translating task...
+Processing axioms...
+Simplifying axioms... [0.000s CPU, 0.001s wall-clock]
+Translator axioms removed by simplifying: 0
+Processing axioms: [432.170s CPU, 434.004s wall-clock]
+Translating task: [4428.610s CPU, 4449.240s wall-clock]
+55016001 effect conditions simplified
+0 implied preconditions added
+Detecting unreachable propositions...
+
+Translator ran out of memory, traceback:
+===============================================================================
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+MemoryError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mz93/Beluga-AI-Challenge/fast-downward-26.6/builds/release/bin/fast_downward/translate/__main__.py", line 37, in <module>
+    main()
+  File "/home/mz93/Beluga-AI-Challenge/fast-downward-26.6/builds/release/bin/fast_downward/translate/main.py", line 708, in main
+    sas_task = pddl_to_sas(task)
+  File "/home/mz93/Beluga-AI-Challenge/fast-downward-26.6/builds/release/bin/fast_downward/translate/main.py", line 597, in pddl_to_sas
+    simplify.filter_unreachable_propositions(sas_task)
+  File "/home/mz93/Beluga-AI-Challenge/fast-downward-26.6/builds/release/bin/fast_downward/translate/simplify.py", line 518, in filter_unreachable_propositions
+    renaming.apply_to_task(sas_task)
+  File "/home/mz93/Beluga-AI-Challenge/fast-downward-26.6/builds/release/bin/fast_downward/translate/simplify.py", line 234, in apply_to_task
+    self.apply_to_operators(task.operators)
+  File "/home/mz93/Beluga-AI-Challenge/fast-downward-26.6/builds/release/bin/fast_downward/translate/simplify.py", line 303, in apply_to_operators
+    new_op = self.translate_operator(op)
+MemoryError
+===============================================================================
+translate exit code: 20
+
+Driver aborting after translate
+INFO     Planner time: 9705.01s
