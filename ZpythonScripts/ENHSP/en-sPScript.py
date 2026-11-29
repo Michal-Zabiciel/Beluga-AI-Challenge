@@ -67,8 +67,9 @@ for d in directories:
     script.write(f"\techo solving $SLURM_ARRAY_TASK_ID\n")
     script.write(f"\t$(dirname $(readlink -f $(which javac)))/java -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddl")
     if d != "default":
-        script.write(f"planner {d}")
+        script.write(f" planner {d} ")
     script.write(f"> ../ENHSP-results/{d}/$SLURM_ARRAY_TASK_ID.txt \n")
     script.write("fi\n")
+    script.write(f"cd ..")
 
 script.close()
