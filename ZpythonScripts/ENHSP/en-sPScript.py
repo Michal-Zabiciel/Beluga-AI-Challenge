@@ -19,8 +19,8 @@ plan_directory = "../fd-plans-11-27"
 current_output_dir = "../FD-llama/fd-s-output-11-27"
 
 
-time = "01:00:00"
-partition = "small-short"
+time = "00:01:00"
+partition = "debug"
 mem = "5G"
 timeLimit = "7200"
 memoryLimit = "20000"
@@ -70,6 +70,6 @@ for d in directories:
         script.write(f" planner {d} ")
     script.write(f"> ../ENHSP-results/{d}/$SLURM_ARRAY_TASK_ID.txt \n")
     script.write("fi\n")
-    script.write(f"cd ..")
+    script.write(f"cd ..\n")
 
 script.close()
