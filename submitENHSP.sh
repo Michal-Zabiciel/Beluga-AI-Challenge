@@ -16,23 +16,23 @@ mkdir -p ./ENHSP-results/default
 cd ENHSP-Public
 if [ ! -f $SLURM_ARRAY_TASK_ID.txt ] || ! grep -q "Found Plan" "$SLURM_ARRAY_TASK_ID.txt" ; then
 	echo solving $SLURM_ARRAY_TASK_ID
-	java -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddl > ../ENHSP-results/default/$SLURM_ARRAY_TASK_ID.txt 
+	$(dirname $(readlink -f $(which javac)))/java -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddl> ../ENHSP-results/default/$SLURM_ARRAY_TASK_ID.txt 
 fi
 mkdir -p ./ENHSP-results/sat-hmrp 
 cd ENHSP-Public
 if [ ! -f $SLURM_ARRAY_TASK_ID.txt ] || ! grep -q "Found Plan" "$SLURM_ARRAY_TASK_ID.txt" ; then
 	echo solving $SLURM_ARRAY_TASK_ID
-	java -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddl -planner sat-hmrp > ../ENHSP-results/sat-hmrp/$SLURM_ARRAY_TASK_ID.txt 
+	$(dirname $(readlink -f $(which javac)))/java -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddlplanner sat-hmrp> ../ENHSP-results/sat-hmrp/$SLURM_ARRAY_TASK_ID.txt 
 fi
 mkdir -p ./ENHSP-results/sat-hmrph 
 cd ENHSP-Public
 if [ ! -f $SLURM_ARRAY_TASK_ID.txt ] || ! grep -q "Found Plan" "$SLURM_ARRAY_TASK_ID.txt" ; then
 	echo solving $SLURM_ARRAY_TASK_ID
-	java -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddl -planner sat-hmrph > ../ENHSP-results/sat-hmrph/$SLURM_ARRAY_TASK_ID.txt 
+	$(dirname $(readlink -f $(which javac)))/java -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddlplanner sat-hmrph> ../ENHSP-results/sat-hmrph/$SLURM_ARRAY_TASK_ID.txt 
 fi
 mkdir -p ./ENHSP-results/sat-hmrphj 
 cd ENHSP-Public
 if [ ! -f $SLURM_ARRAY_TASK_ID.txt ] || ! grep -q "Found Plan" "$SLURM_ARRAY_TASK_ID.txt" ; then
 	echo solving $SLURM_ARRAY_TASK_ID
-	java -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddl -planner sat-hmrphj > ../ENHSP-results/sat-hmrphj/$SLURM_ARRAY_TASK_ID.txt 
+	$(dirname $(readlink -f $(which javac)))/java -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddlplanner sat-hmrphj> ../ENHSP-results/sat-hmrphj/$SLURM_ARRAY_TASK_ID.txt 
 fi

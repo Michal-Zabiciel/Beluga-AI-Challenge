@@ -65,10 +65,10 @@ for d in directories:
     script.write(f"cd ENHSP-Public\n")
     script.write(f"if [ ! -f $SLURM_ARRAY_TASK_ID.txt ] || ! grep -q \"Found Plan\" \"$SLURM_ARRAY_TASK_ID.txt\" ; then\n")
     script.write(f"\techo solving $SLURM_ARRAY_TASK_ID\n")
+    script.write(f"\t$(dirname $(readlink -f $(which javac)))/java -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddl")
     if d != "default":
-        script.write(f"\tjava -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddl -planner {d} > ../ENHSP-results/{d}/$SLURM_ARRAY_TASK_ID.txt \n")
-    else:
-        script.write(f"\tjava -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddl > ../ENHSP-results/{d}/$SLURM_ARRAY_TASK_ID.txt \n")
+        script.write(f"planner {d}")
+    script.write(f"> ../ENHSP-results/{d}/$SLURM_ARRAY_TASK_ID.txt \n")
     script.write("fi\n")
 
 script.close()
