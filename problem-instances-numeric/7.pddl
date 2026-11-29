@@ -40,25 +40,25 @@
   (:init
 		; trailers (Beluga side):
 		(empty beluga_trailer_1)
-		(mat-side beluga_trailer_1 bside)
+		(at-side beluga_trailer_1 bside)
 		(empty beluga_trailer_2)
-		(mat-side beluga_trailer_2 bside)
+		(at-side beluga_trailer_2 bside)
 		; trailers (Factory side):
 		(empty factory_trailer_1)
-		(mat-side factory_trailer_1 fside)
+		(at-side factory_trailer_1 fside)
 		(empty factory_trailer_2)
-		(mat-side factory_trailer_2 fside)
+		(at-side factory_trailer_2 fside)
 		; Racks 2
 		; Rack:rack00
-		(mat-side rack00 bside)
-		(mat-side rack00 fside)
+		(at-side rack00 bside)
+		(at-side rack00 fside)
 		(= (free-space rack00) 1)
 		(in jig0001 rack00)
 		(clear jig0001 bside)
 		(clear jig0001 fside)
 		; Rack:rack01
-		(mat-side rack01 bside)
-		(mat-side rack01 fside)
+		(at-side rack01 bside)
+		(at-side rack01 fside)
 		(= (free-space rack01) 5)
 		(in jig0002 rack01)
 		(clear jig0002 bside)

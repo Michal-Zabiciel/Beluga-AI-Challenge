@@ -22,7 +22,7 @@
 
 
   (:predicates
-		(mat-side ?l - location ?s - side) ; location l? accessible from side ?s
+		(at-side ?l - location ?s - side) ; location l? accessible from side ?s
 		(clear ?j - jig ?s - side) ; there is no jig before ?j on the rack when looking from ?s
 		(empty ?l - location)
 		(in ?j - jig ?l - location)
@@ -56,7 +56,7 @@
 			(processed-flight ?b)
 			(to_load ?jt ?s ?b)
 			(next_load ?njt ?s ?ns ?b)
-			(mat-side ?t bside)
+			(at-side ?t bside)
 		)
 		:effect (and
 			(in ?j ?b)
@@ -77,7 +77,7 @@
 		:precondition (and
 			(in ?j ?b)
 			(empty ?t)
-			(mat-side ?t bside)
+			(at-side ?t bside)
 			(processed-flight ?b)
 			(to_unload ?j ?b)
 			(next_unload ?j ?nj)
@@ -101,7 +101,7 @@
 		:precondition (and
 			(in ?j ?h)
 			(empty ?t)
-			(mat-side ?t fside)
+			(at-side ?t fside)
 		)
 		:effect (and
 			(not (in ?j ?h))
@@ -121,7 +121,7 @@
 		:precondition (and
 			(in ?j ?t)
 			(empty ?h)
-			(mat-side ?t fside)
+			(at-side ?t fside)
 			(to_deliver ?j ?pl)
 			(next_deliver ?j ?jn)
 		)
@@ -147,8 +147,8 @@
 		:precondition (and
 			(in ?j ?t)
 			(empty ?r)
-			(mat-side ?t ?s)
-			(mat-side ?r ?s)
+			(at-side ?t ?s)
+			(at-side ?r ?s)
 			(>= (- (free-space ?r) (size ?j)) 0)
 		)
 		:effect (and
@@ -173,8 +173,8 @@
 			(not (= ?s ?os))
 			(in ?j ?t)
 			(in ?nj ?r)
-			(mat-side ?t ?s)
-			(mat-side ?r ?s)
+			(at-side ?t ?s)
+			(at-side ?r ?s)
 			(clear ?nj ?s)
 			(>= (- (free-space ?r) (size ?j)) 0)
 		)
@@ -201,8 +201,8 @@
 			(not (= ?s ?os))
 			(empty ?t)
 			(in ?j ?r)
-			(mat-side ?t ?s)
-			(mat-side ?r ?s)
+			(at-side ?t ?s)
+			(at-side ?r ?s)
 			(clear ?j bside)
 			(clear ?j fside)
 		)
@@ -229,8 +229,8 @@
 			(empty ?t)
 			(in ?j ?r)
 			(in ?nj ?r)
-			(mat-side ?t ?s)
-			(mat-side ?r ?s)
+			(at-side ?t ?s)
+			(at-side ?r ?s)
 			(clear ?j ?s)
 			(next-to ?j ?nj ?s)
 			(next-to ?nj ?j ?os)
