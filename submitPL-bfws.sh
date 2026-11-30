@@ -13,4 +13,4 @@ cd powerlifted
 input="$SLURM_ARRAY_TASK_ID.pddl"
 txt="$SLURM_ARRAY_TASK_ID.txt"
 echo $input
-./powerlifted.py -i ../problem-instances-stripped/$input -s bfws2 -e hmax -g full_reducer --time-limit 8000 > ../PL-results/pl-t-bfws/bfws2/hmax/full_reducer/$SLURM_ARRAY_TASK_ID.txt
+./powerlifted.py -i ../problem-instances-stripped/$input -s bfws2 -e hmax -g full_reducer --translator-output-file ../PL-results/pl-t-bfws/$SLURM_ARRAY_TASK_ID --time-limit 36000 > ../PL-results/pl-t-bfws/bfws2/hmax/full_reducer/$SLURM_ARRAY_TASK_ID.txt
