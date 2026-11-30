@@ -16,30 +16,32 @@ sa_directory = "/sharedscratch/mz93/FD-5/sas"
 output_directory = "./ENHSP-results"
 plan_directory = "../fd-plans-11-27"
 
-current_output_dir = "../FD-llama/fd-s-output-11-27"
+current_output_dir = "../../ENHSP-results"
 
-
-time = "00:01:00"
-partition = "debug"
-mem = "5G"
-timeLimit = "7200"
-memoryLimit = "20000"
-
-  
-'''for file in os.scandir(current_output_dir):
+for file in os.scandir(current_output_dir + "/sat-hmrphj"):
     path = file.path #os.fsdecode(file)
     #print(path)
     f = open(path)
 
     #paths = path.split("/")
     filename = (path.split("/")[-1]).split(".")[0] #.split("_")[1]
-    #filename = path
+    foundPlan = False
+
+    for x in f:
+        if "Found Plan" in x:
+                foundPlan = True
+
+    if not foundPlan:
+        indexes.append(filename)
 
 
-    if not solutionFound and notEmpty:
-        indexes.append(filename)'''
+time = "00:10:00"
+partition = "debug"
+mem = "5G"
+timeLimit = "7200"
+memoryLimit = "20000"
 
-directories = ["default", "sat-hmrp", "sat-hmrph", "sat-hmrphj"]
+directories = ["sat-hmrph", "sat-hmrphj"]
         
 script = open("../../submitENHSP.sh", "w")
 script.write("#!/bin/bash\n")
@@ -52,9 +54,9 @@ script.write("#SBATCH --ntasks=1\n")
 script.write("#SBATCH --cpus-per-task=1\n")
 script.write("#SBATCH --mem-per-cpu=" + mem + "\n")
 script.write("#SBATCH --array=")
-#for i in indexes:
-#    script.write(f"{i},")
-script.write("0-269%100\n")
+for i in indexes:
+    script.write(f"{i},")
+script.write("%50\n")
 script.write("module load apptainer\n")
 script.write("source='" + sa_directory + "'\n")
 script.write("toutput='" + output_directory + "'\n")

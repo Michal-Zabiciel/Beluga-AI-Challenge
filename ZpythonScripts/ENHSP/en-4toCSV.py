@@ -45,6 +45,7 @@ for algorithm_folder in os.scandir(inputPath):
         expandedNodes = "N/A"
         statesEvaluated = "N/A"
         planningTime = "N/A"
+        foundPlan = "False"
         
         for x in txtFile:
             if "Expanded Nodes" in x:
@@ -53,10 +54,13 @@ for algorithm_folder in os.scandir(inputPath):
                 statesEvaluated = x.split(":")[-1].replace("\n", "")
             if "Planning Time" in x:
                 planningTime = x.split(":")[-1].replace("\n", "")
+            if "Found Plan" in x:
+                foundPlan = "True"
 
         results[filename][algorithm]["Expanded Nodes"] = expandedNodes
         results[filename][algorithm]["States Evaluated"] = statesEvaluated
         results[filename][algorithm]["Planning Time"] = planningTime
+        results[filename][algorithm]["Found plan"] = foundPlan
 
 
 
@@ -66,6 +70,7 @@ with open(outputPath, 'w', newline='') as csvfile:
         "Expanded Nodes", 
         "States Evaluated", 
         "Planning Time", 
+        "Found plan",
         ]
 
 
