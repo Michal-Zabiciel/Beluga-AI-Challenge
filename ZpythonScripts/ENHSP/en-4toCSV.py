@@ -15,15 +15,18 @@ runOutOfTimes = []
 exitCodes = []
 totalTimes = []
 timeLimits = []
+interestingAlgorithms = ["sat-hmrph", "sat-hmrphj"]
 
 inputPath = "../../ENHSP-results"
-outputPath = "../../ZcsvFiles/en-differentPlanners-11-29.csv"
+outputPath = "../../ZcsvFiles/en-2Planners-11-30.csv"
 # For each algorithm in input directory
 for algorithm_folder in os.scandir(inputPath):
     path = algorithm_folder.path #os.fsdecode(file)
     print(path)
 
     algorithm = (path.split("/")[-1])
+    if algorithm not in interestingAlgorithms:
+        continue
     algorithms.append(algorithm)
 
     for file in os.scandir(inputPath + "/" + algorithm):

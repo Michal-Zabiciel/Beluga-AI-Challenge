@@ -35,13 +35,11 @@ for file in os.scandir(current_output_dir + "/sat-hmrphj"):
         indexes.append(filename)
 
 
-time = "00:10:00"
-partition = "debug"
-mem = "5G"
-timeLimit = "7200"
-memoryLimit = "20000"
+time = "00:01:00"
+partition = "small-short"
+mem = "2G"
 
-directories = ["sat-hmrph", "sat-hmrphj"]
+directories = ["sat-hmrphj"]
         
 script = open("../../submitENHSP.sh", "w")
 script.write("#!/bin/bash\n")
@@ -68,7 +66,7 @@ for d in directories:
     script.write(f"cd ENHSP-Public\n")
     script.write(f"if [ ! -f $SLURM_ARRAY_TASK_ID.txt ] || ! grep -q \"Found Plan\" \"$SLURM_ARRAY_TASK_ID.txt\" ; then\n")
     script.write(f"\techo solving $SLURM_ARRAY_TASK_ID\n")
-    script.write(f"\tapptainer exec ../enhsp.sif java -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddl")
+    script.write(f"\t/usr/bin/time -v apptainer exec ../enhsp.sif java -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddl")
     if d != "default":
         script.write(f" -planner {d} ")
     script.write(f"> ../ENHSP-results/{d}/$SLURM_ARRAY_TASK_ID.txt \n")
