@@ -22,22 +22,29 @@ for file in os.scandir(current_output_dir + "/sat-hmrphj"):
     path = file.path #os.fsdecode(file)
     #print(path)
     f = open(path)
+    fd = open("../../FD-5/fd-t-output-11-27/" + path.split("/")[-1])
 
     #paths = path.split("/")
     filename = (path.split("/")[-1]).split(".")[0] #.split("_")[1]
     foundPlan = False
+    exitCode = -99
+
+    for y in fd:
+        if  "translate exit code" in y:
+            content = y.split(" ")
+            exitCode = content[-1].replace("\n", "")
 
     for x in f:
         if "Found Plan" in x:
                 foundPlan = True
 
-    if not foundPlan:
+    if not foundPlan and int(exitCode) == 0:
         indexes.append(filename)
 
 
-time = "00:01:00"
+time = "10:00:00"
 partition = "small-short"
-mem = "2G"
+mem = "20G"
 
 directories = ["sat-hmrphj"]
         
@@ -54,7 +61,7 @@ script.write("#SBATCH --mem-per-cpu=" + mem + "\n")
 script.write("#SBATCH --array=")
 for i in indexes:
     script.write(f"{i},")
-script.write("%50\n")
+script.write("%200\n")
 script.write("module load apptainer\n")
 script.write("source='" + sa_directory + "'\n")
 script.write("toutput='" + output_directory + "'\n")
