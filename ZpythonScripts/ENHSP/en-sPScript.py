@@ -42,9 +42,9 @@ for file in os.scandir(current_output_dir + "/sat-hmrphj"):
         indexes.append(filename)
 
 
-time = "10:00:00"
+time = "11:00:00"
 partition = "small-short"
-mem = "20G"
+mem = "100G"
 
 directories = ["sat-hmrphj"]
         

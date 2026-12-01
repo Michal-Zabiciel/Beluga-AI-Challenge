@@ -15,10 +15,10 @@ runOutOfTimes = []
 exitCodes = []
 totalTimes = []
 timeLimits = []
-interestingAlgorithms = ["sat-hmrph", "sat-hmrphj"]
+interestingAlgorithms = ["sat-hmrphj"]
 
 inputPath = "../../ENHSP-results"
-outputPath = "../../ZcsvFiles/en-2Planners-11-30.csv"
+outputPath = "../../ZcsvFiles/en-hmrphj-12-01.csv"
 # For each algorithm in input directory
 for algorithm_folder in os.scandir(inputPath):
     path = algorithm_folder.path #os.fsdecode(file)
@@ -49,21 +49,43 @@ for algorithm_folder in os.scandir(inputPath):
         statesEvaluated = "N/A"
         planningTime = "N/A"
         foundPlan = "False"
+        groundTime = "N/A"
+        f = "N/A"
+        xA = "N/A"
+        a = "N/A"
         
         for x in txtFile:
             if "Expanded Nodes" in x:
-                expandedNodes = x.split(":")[-1].replace("\n", "")
+                if len(x.split(":")) == 2:
+                    expandedNodes = x.split(":")[-1].replace("\n", "")
+                else:
+                    expandedNodes = x.split(" ")[5]
+            if "Evaluated States" in x:
+                statesEvaluated = x.split(":")[-1].replace("\n", "")
             if "States Evaluated" in x:
                 statesEvaluated = x.split(":")[-1].replace("\n", "")
             if "Planning Time" in x:
                 planningTime = x.split(":")[-1].replace("\n", "")
             if "Found Plan" in x:
                 foundPlan = "True"
+            if "Grounding Time" in x:
+                groundTime = x.split(":")[-1].replace("\n", "")
+            if "|F|" in x:
+                f = x.split(":")[-1].replace("\n", "")
+            if "|X|" in x:
+                xA = x.split(":")[-1].replace("\n", "")
+            if "|A|" in x:                
+                a = x.split(":")[-1].replace("\n", "")
 
+            
         results[filename][algorithm]["Expanded Nodes"] = expandedNodes
         results[filename][algorithm]["States Evaluated"] = statesEvaluated
         results[filename][algorithm]["Planning Time"] = planningTime
         results[filename][algorithm]["Found plan"] = foundPlan
+        results[filename][algorithm]["Grounding Time"] = groundTime
+        results[filename][algorithm]["|F|"] = f
+        results[filename][algorithm]["|X|"] = xA
+        results[filename][algorithm]["|A|"] = a
 
 
 
@@ -74,6 +96,10 @@ with open(outputPath, 'w', newline='') as csvfile:
         "States Evaluated", 
         "Planning Time", 
         "Found plan",
+        "Grounding Time",
+        "|F|",
+        "|X|",
+        "|A|"
         ]
 
 
@@ -86,10 +112,10 @@ with open(outputPath, 'w', newline='') as csvfile:
         header.append(h)
         for x in range(1, len(algorithms)):
             header.append("")
-        for a in algorithms:
-            subheader.append(a)
+        #for a in algorithms:
+        #    subheader.append(a)
     spamwriter.writerow(header)
-    spamwriter.writerow(subheader)
+    #spamwriter.writerow(subheader)
 
     print(f"count: {len(results)}")
 
