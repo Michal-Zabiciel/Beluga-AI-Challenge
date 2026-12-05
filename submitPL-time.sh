@@ -13,15 +13,15 @@
 source='./FD-5/pl-pddl-time'
 toutput='../pl-t-time'
 
-mkdir -p './FD-5/pl-t-time'
+mkdir -p './PL-experiments/'
 
 
 #myArray=("alt-bfws1" "alt-bfws2" "astar" "bfs" "bfws1" "bfws2" "bfws1-rx" "bfws2-rx" "dq-bfws1-rx" "dq-bfws2-rx" "gbfs" "iw1" "iw2" "lazy" "lazy-po" "lazy-prune")
-myArray=("alt-bfws1" "alt-bfws2" "bfws1" "bfws2" "bfws1-rx" "bfws2-rx" "dq-bfws1-rx" "dq-bfws2-rx")
-evaluators=("add" "blind" "ff" "goalcount" "hmax" "rff")
+myArray=("alt-bfws2")
+evaluators=("add" "ff" "goalcount" "hmax" "rff")
 generators=("join" "random_join" "ordered_join" "full_reducer" "yannakakis")
 
-cd 'FD-5/pl-t-time'
+cd './PL-experiments/'
 
 for str in ${myArray[@]}; do
     for e in ${evaluators[@]}; do
@@ -31,19 +31,14 @@ for str in ${myArray[@]}; do
     done
 done
 
-cd '../pl-pddl-time'
 
-input="$SLURM_ARRAY_TASK_ID.pddl"
-txt="$SLURM_ARRAY_TASK_ID.txt"
-
-if [ -f "$input" ]; then
-    for str in ${myArray[@]}; do
-        for e in ${evaluators[@]}; do
-            for g in ${generators[@]}; do
-                if ! grep -q "Plan length" "../pl-t-time/$str/$e/$g/$txt" && ! grep -q "finished with error code 33" "../pl-t-time/$str/$e/$g/$txt"; then
-                    ../../powerlifted/./powerlifted.py -i $input -s $str -e $e -g $g --time-limit 120 > $toutput/$str/$e/$g/$SLURM_ARRAY_TASK_ID.txt
-                fi
-            done
+for str in ${myArray[@]}; do
+    for e in ${evaluators[@]}; do
+        for g in ${generators[@]}; do
+            if [ ! -f "./$str/$e/$g/104.txt" ] || ! grep -q "Plan length" "./$str/$e/$g/104.txt"; then
+                echo $str/$e/$g
+                ../powerlifted/./powerlifted.py -i ../problem-instances-stripped/104.pddl -s $str -e $e -g $g --time-limit 120 > ./$str/$e/$g/104.txt
+            fi
         done
     done
-fi
+done

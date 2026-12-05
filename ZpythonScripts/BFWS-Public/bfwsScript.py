@@ -1,0 +1,61 @@
+import csv
+import os
+
+from pathlib import Path
+import shutil
+
+indexes = []
+indexesLarge = []
+
+translation_directory = "../../FD-5/fd-t-output-11-27"
+output_directory = "./BFWS-Public/output"
+plan_directory = "./BFWS-Public/plans"
+time = "2:00:00"
+partition = "small-short"
+mem = "5G"
+mem2 = "5G"
+timeLimit = "3600"
+memoryLimit = "30000"
+memoryLimit2 = "80000"
+  
+for file in os.scandir(translation_directory):
+    path = file.path #os.fsdecode(file)
+    print(path)
+    f = open(path)
+
+    filename = (path.split("/")[-1]).split(".")[0] #.split("_")[1]
+    translatorPeakMemory = 0
+
+    for x in f:    
+        if "Translator peak memory" in x:
+            translatorPeakMemory = x.split(" ")[3]
+
+    if int(translatorPeakMemory) != 0 and int(translatorPeakMemory) < 5000000:
+        indexes.append(filename)
+
+script = open("../../submit-bfwsPublic.sh", "w")
+script.write("#!/bin/bash\n")
+script.write("#SBATCH --job-name=bfwsPublic"  + "\n")
+script.write("#SBATCH --output=bfwsPublic"  + ".out\n")
+script.write("#SBATCH --error=bfwsPublic"  + ".err\n")
+script.write("#SBATCH --time=" + time + "\n")
+script.write("#SBATCH --partition=" + partition +"\n")
+script.write("#SBATCH --ntasks=1\n")
+script.write("#SBATCH --cpus-per-task=1\n")
+script.write("#SBATCH --mem-per-cpu=" + mem + "\n")
+script.write("#SBATCH --array=")
+for i in indexes:
+    script.write(f"{i},")
+script.write("%100\n")
+#script.write("source='" + sa_directory + "'\n")
+script.write("module load apptainer\n")
+script.write("toutput='" + output_directory + "'\n")
+script.write(f"mkdir -p {output_directory} \n")
+script.write(f"mkdir -p {plan_directory} \n")
+script.write("txt=\"$SLURM_ARRAY_TASK_ID.txt\"\n")
+script.write("pddl=\"$SLURM_ARRAY_TASK_ID.pddl\"\n")
+script.write("plan=\"$SLURM_ARRAY_TASK_ID.plan\"\n")
+script.write(f"echo solving $SLURM_ARRAY_TASK_ID\n")
+script.write(f"apptainer exec ./bfws.sif python3 ./BFWS-public/fd-version/bfws.py ./problem-instances-stripped/domain.pddl ./problem-instances-stripped/$pddl {plan_directory}/$plan > {output_directory}/$txt \n")
+
+script.close()
