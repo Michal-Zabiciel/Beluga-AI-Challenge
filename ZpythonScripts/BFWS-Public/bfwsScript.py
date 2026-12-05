@@ -9,22 +9,34 @@ indexesLarge = []
 
 translation_directory = "../../FD-5/fd-t-output-11-27"
 output_directory = "./BFWS-Public/output"
+plan_directoryFilter = "../../BFWS-Public/plans"
 plan_directory = "./BFWS-Public/plans"
-time = "2:00:00"
-partition = "small-short"
-mem = "5G"
-mem2 = "5G"
+time = "1:00:00"
+partition = "debug"
+mem = "20G"
 timeLimit = "3600"
 memoryLimit = "30000"
 memoryLimit2 = "80000"
+
+planIndexes = []
   
+for file in os.scandir(plan_directoryFilter):
+    path = file.path #os.fsdecode(file)
+    f = open(path)
+    filename = (path.split("/")[-1]).split(".")[0] #.split("_")[1]
+    planIndexes.append(filename)
+
+print(planIndexes)
+
 for file in os.scandir(translation_directory):
     path = file.path #os.fsdecode(file)
-    print(path)
     f = open(path)
-
     filename = (path.split("/")[-1]).split(".")[0] #.split("_")[1]
+
     translatorPeakMemory = 0
+
+    if filename in planIndexes:
+        continue
 
     for x in f:    
         if "Translator peak memory" in x:
