@@ -13,7 +13,7 @@ plan_directoryFilter = "../../BFWS-Public/plans"
 plan_directory = "./BFWS-Public/plans"
 time = "1:00:00"
 partition = "debug"
-mem = "20G"
+mem = "50G"
 timeLimit = "3600"
 memoryLimit = "30000"
 memoryLimit2 = "80000"
@@ -42,8 +42,10 @@ for file in os.scandir(translation_directory):
         if "Translator peak memory" in x:
             translatorPeakMemory = x.split(" ")[3]
 
-    if int(translatorPeakMemory) != 0 and int(translatorPeakMemory) < 5000000:
+    if int(translatorPeakMemory) != 0 and int(translatorPeakMemory) < 50000000:
         indexes.append(filename)
+
+print(len(indexes))
 
 script = open("../../submit-bfwsPublic.sh", "w")
 script.write("#!/bin/bash\n")

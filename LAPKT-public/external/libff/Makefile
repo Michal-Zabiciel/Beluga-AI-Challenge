@@ -12,7 +12,7 @@ ADDONS	=
 CC      = gcc
 
 
-CFLAGS  =  -O6 -Wall -ansi $(TYPE) $(ADDONS)
+CFLAGS  =  -O6 -Wall -ansi -fcommon $(TYPE) $(ADDONS)
 #CFLAGS	=  -g -pg -Wall -ansi $(TYPE) $(ADDONS) 
 # -g -pg
 
