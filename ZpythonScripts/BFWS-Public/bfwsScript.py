@@ -4,72 +4,80 @@ import os
 from pathlib import Path
 import shutil
 
-indexes = []
+
 indexesLarge = []
 
 translation_directory = "../../FD-5/fd-t-output-11-27"
-output_directory = "./BFWS-Public/output"
-plan_directoryFilter = "../../BFWS-Public/plans"
-plan_directory = "./BFWS-Public/plans"
-time = "1:00:00"
+output_directory = "./BFWS-Public/FD"
+plan_directoryFilter = "../../BFWS-Public/FD"
+plan_directory = "./BFWS-Public/FD"
+time = "0:30:00"
 partition = "debug"
-mem = "50G"
+mem = "30G"
 timeLimit = "3600"
 memoryLimit = "30000"
 memoryLimit2 = "80000"
 
 planIndexes = []
+commands = ["bfws_f5", "bfws_f5_anytime_fd_singularity", "bfws_anytime_fd_singularity"]
+for command in commands:
+    planIndexes = []
+    indexes = []
   
-for file in os.scandir(plan_directoryFilter):
-    path = file.path #os.fsdecode(file)
-    f = open(path)
-    filename = (path.split("/")[-1]).split(".")[0] #.split("_")[1]
-    planIndexes.append(filename)
+    directory = plan_directoryFilter + "/" + command + "/plans"
 
-print(planIndexes)
+    if os.path.isdir(directory):
+        for file in os.scandir(directory):
+            path = file.path #os.fsdecode(file)
+            f = open(path)
+            filename = (path.split("/")[-1]).split(".")[0] #.split("_")[1]
+            planIndexes.append(filename)
 
-for file in os.scandir(translation_directory):
-    path = file.path #os.fsdecode(file)
-    f = open(path)
-    filename = (path.split("/")[-1]).split(".")[0] #.split("_")[1]
+    print(planIndexes)
 
-    translatorPeakMemory = 0
+    for file in os.scandir(translation_directory):
+        path = file.path #os.fsdecode(file)
+        f = open(path)
+        filename = (path.split("/")[-1]).split(".")[0] #.split("_")[1]
 
-    if filename in planIndexes:
-        continue
+        translatorPeakMemory = 0
 
-    for x in f:    
-        if "Translator peak memory" in x:
-            translatorPeakMemory = x.split(" ")[3]
+        if filename in planIndexes:
+            continue
 
-    if int(translatorPeakMemory) != 0 and int(translatorPeakMemory) < 50000000:
-        indexes.append(filename)
+        for x in f:    
+            if "Translator peak memory" in x:
+                translatorPeakMemory = x.split(" ")[3]
 
-print(len(indexes))
+        if int(translatorPeakMemory) != 0 and int(translatorPeakMemory) < 20000000:
+            indexes.append(filename)
 
-script = open("../../submit-bfwsPublic.sh", "w")
-script.write("#!/bin/bash\n")
-script.write("#SBATCH --job-name=bfwsPublic"  + "\n")
-script.write("#SBATCH --output=bfwsPublic"  + ".out\n")
-script.write("#SBATCH --error=bfwsPublic"  + ".err\n")
-script.write("#SBATCH --time=" + time + "\n")
-script.write("#SBATCH --partition=" + partition +"\n")
-script.write("#SBATCH --ntasks=1\n")
-script.write("#SBATCH --cpus-per-task=1\n")
-script.write("#SBATCH --mem-per-cpu=" + mem + "\n")
-script.write("#SBATCH --array=")
-for i in indexes:
-    script.write(f"{i},")
-script.write("%100\n")
-#script.write("source='" + sa_directory + "'\n")
-script.write("module load apptainer\n")
-script.write("toutput='" + output_directory + "'\n")
-script.write(f"mkdir -p {output_directory} \n")
-script.write(f"mkdir -p {plan_directory} \n")
-script.write("txt=\"$SLURM_ARRAY_TASK_ID.txt\"\n")
-script.write("pddl=\"$SLURM_ARRAY_TASK_ID.pddl\"\n")
-script.write("plan=\"$SLURM_ARRAY_TASK_ID.plan\"\n")
-script.write(f"echo solving $SLURM_ARRAY_TASK_ID\n")
-script.write(f"apptainer exec ./bfws.sif python3 ./BFWS-public/fd-version/bfws.py ./problem-instances-stripped/domain.pddl ./problem-instances-stripped/$pddl {plan_directory}/$plan > {output_directory}/$txt \n")
+    print(len(indexes))
 
-script.close()
+
+    script = open("../../submit-bfws-fd-" + command + ".sh", "w")
+    script.write("#!/bin/bash\n")
+    script.write("#SBATCH --job-name=bfws-" + command  + "\n")
+    script.write("#SBATCH --output=bfws" + command + ".out\n")
+    script.write("#SBATCH --error=bfws" + command + ".err\n")
+    script.write("#SBATCH --time=" + time + "\n")
+    script.write("#SBATCH --partition=" + partition +"\n")
+    script.write("#SBATCH --ntasks=1\n")
+    script.write("#SBATCH --cpus-per-task=1\n")
+    script.write("#SBATCH --mem-per-cpu=" + mem + "\n")
+    script.write("#SBATCH --array=")
+    for i in indexes:
+        script.write(f"{i},")
+    script.write("%100\n")
+    #script.write("source='" + sa_directory + "'\n")
+    script.write("module load apptainer\n")
+    script.write("toutput='" + output_directory + "'\n")
+    script.write(f"mkdir -p {output_directory}/{command}/output \n")
+    script.write(f"mkdir -p {plan_directory}/{command}/plans \n")
+    script.write("txt=\"$SLURM_ARRAY_TASK_ID.txt\"\n")
+    script.write("pddl=\"$SLURM_ARRAY_TASK_ID.pddl\"\n")
+    script.write("plan=\"$SLURM_ARRAY_TASK_ID.plan\"\n")
+    script.write(f"echo solving $SLURM_ARRAY_TASK_ID\n")
+    script.write(f"apptainer exec ./bfws.sif python3 ./BFWS-public/fd-version/{command}.py ./problem-instances-stripped/domain.pddl ./problem-instances-stripped/$pddl {plan_directory}/{command}/plans/$plan > {output_directory}/{command}/output/$txt \n")
+
+    script.close()
