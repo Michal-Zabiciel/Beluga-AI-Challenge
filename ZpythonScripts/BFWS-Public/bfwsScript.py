@@ -11,20 +11,20 @@ translation_directory = "../../FD-5/fd-t-output-11-27"
 output_directory = "./BFWS-Public/FD"
 plan_directoryFilter = "../../BFWS-Public/FD"
 plan_directory = "./BFWS-Public/FD"
-time = "0:40:00"
-partition = "debug"
+time = "0:20:00"
+partition = "small-short"
 mem = "36G"
 timeLimit = "3600"
 memoryLimit = "30000"
 memoryLimit2 = "80000"
 
 planIndexes = []
-commands = ["bfws_f5", "bfws_f5_anytime_fd_singularity", "bfws_anytime_fd_singularity"]
+commands = ["bfws", "bfws_f5", "bfws_f5_anytime_fd_singularity", "bfws_anytime_fd_singularity"]
 for command in commands:
     planIndexes = []
     indexes = []
   
-    directory = plan_directoryFilter + "/" + command + "/plans"
+    directory = plan_directoryFilter + "/bfws-" + command + "/plans"
 
     if os.path.isdir(directory):
         for file in os.scandir(directory):
@@ -49,8 +49,8 @@ for command in commands:
             if "Translator peak memory" in x:
                 translatorPeakMemory = x.split(" ")[3]
 
-        if int(translatorPeakMemory) != 0 and int(translatorPeakMemory) < 40000000:
-            indexes.append(filename)
+        #if int(translatorPeakMemory) != 0 and int(translatorPeakMemory) < 40000000:
+        indexes.append(filename)
 
     print(len(indexes))
 
@@ -78,6 +78,6 @@ for command in commands:
     script.write("pddl=\"$SLURM_ARRAY_TASK_ID.pddl\"\n")
     script.write("plan=\"$SLURM_ARRAY_TASK_ID.plan\"\n")
     script.write(f"echo solving $SLURM_ARRAY_TASK_ID\n")
-    script.write(f"apptainer exec ./bfws.sif python3 ./BFWS-public/fd-version/{command}.py ./problem-instances-stripped/domain.pddl ./problem-instances-stripped/$pddl {plan_directory}/{command}/plans/$plan > {output_directory}/{command}/output/$txt \n")
+    script.write(f"apptainer exec ./bfws.sif python3 ./BFWS-public/fd-version/{command}.py ./problem-instances-stripped/domain.pddl ./problem-instances-stripped/$pddl {plan_directory}/bfws-{command}/plans/$plan > {output_directory}/bfws-{command}/output/$txt \n")
 
     script.close()

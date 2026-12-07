@@ -3,7 +3,7 @@ import os
 import re
 
 
-commands = ["bfws_f5", "bfws_f5_anytime_fd_singularity", "bfws_anytime_fd_singularity"]
+commands = ["bfws-bfws_f5", "bfws-bfws_f5_anytime_fd_singularity", "bfws-bfws_anytime_fd_singularity"]
 
 for command in commands:
     count = 0
@@ -57,7 +57,7 @@ for command in commands:
                     print(match)
                 if match is not None and matchCorrect is not None:
                     memoryUsed = float(match.group(1))
-            if "bfwsPublic" in x:
+            if "bfws-" in x:
                 match = re.search(r'(\d+)G', x)
                 if match is not None:
                     memoryLimit = float(match.group(1))
