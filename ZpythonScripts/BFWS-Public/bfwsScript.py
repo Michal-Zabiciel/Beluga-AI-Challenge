@@ -11,9 +11,9 @@ translation_directory = "../../FD-5/fd-t-output-11-27"
 output_directory = "./BFWS-Public/FD"
 plan_directoryFilter = "../../BFWS-Public/FD"
 plan_directory = "./BFWS-Public/FD"
-time = "0:30:00"
+time = "0:40:00"
 partition = "debug"
-mem = "30G"
+mem = "36G"
 timeLimit = "3600"
 memoryLimit = "30000"
 memoryLimit2 = "80000"
@@ -49,7 +49,7 @@ for command in commands:
             if "Translator peak memory" in x:
                 translatorPeakMemory = x.split(" ")[3]
 
-        if int(translatorPeakMemory) != 0 and int(translatorPeakMemory) < 20000000:
+        if int(translatorPeakMemory) != 0 and int(translatorPeakMemory) < 40000000:
             indexes.append(filename)
 
     print(len(indexes))
