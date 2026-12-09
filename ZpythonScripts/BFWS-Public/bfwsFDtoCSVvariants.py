@@ -4,10 +4,11 @@ import re
 
 
 commands = ["bfws-bfws_f5", "bfws-bfws_f5_anytime_fd_singularity", "bfws-bfws_anytime_fd_singularity"]
+commands = ["bfws-bfws"]
 
 for command in commands:
     count = 0
-    inputPath = f"../../BFWS-Public/FD/{command}/output"
+    inputPath = f"../../BFWS-Public/FD/{command}/output-time"
     outputPath2 = f"../../ZcsvFiles/BFWS-Public/FD/bfws-fd-{command}-12-06.csv"
     fileNames = []
     solutionFounds = []
@@ -18,6 +19,7 @@ for command in commands:
     deterministicActions = []
     relevantAtoms = []
     memorysUsed = []
+    memorysUsedTime = []
     memoryLimits = []
   
     for file in os.scandir(inputPath):
@@ -35,6 +37,7 @@ for command in commands:
         deterministicAction = 0
         relevantAtom = 0
         memoryUsed = 0.0
+        memoryUsedTime = 0.0
         memoryLimit = 0
         for x in f:
             if "Plan found with cost: NOTFOUND" in x:
@@ -50,7 +53,7 @@ for command in commands:
             if "relevant atoms" in x:
                 relevantAtom = x.split(" ")[0]
             if "batch" in x:
-                match = re.search(r'(\d+\.\d+)G', x)
+                match = re.search(r'(\d+)K', x)
                 matchCorrect = re.search(r'_' + re.escape(filename) + r'(\+|\.[^\s]+)?\s', x)
                 if filename == 245:
                     print(x)
@@ -58,9 +61,11 @@ for command in commands:
                 if match is not None and matchCorrect is not None:
                     memoryUsed = float(match.group(1))
             if "bfws-" in x:
-                match = re.search(r'(\d+)G', x)
+                match = re.search(r'(\d+)K', x)
                 if match is not None:
                     memoryLimit = float(match.group(1))
+            if "Maximum resident set size (kbytes):" in x:
+                memoryUsedTime = x.split(":")[-1].replace("\n","").replace(" ", "")
                 
                 
         solutionFounds.append(solutionFound)
@@ -68,6 +73,7 @@ for command in commands:
         deterministicActions.append(deterministicAction)
         relevantAtoms.append(relevantAtom)
         memorysUsed.append(memoryUsed)
+        memorysUsedTime.append(memoryUsedTime)
         memoryLimits.append(memoryLimit)
 
         f.close() 
@@ -76,7 +82,7 @@ for command in commands:
 
     with open(outputPath2, 'w', newline='') as csvfile:
         spamwriter = csv.writer(csvfile, delimiter=',')
-        spamwriter.writerow(["Filenames", "SolutionFound", "Search Time", "Relevant Atoms", "Deterministic Actions", "Memory used", "Memory limit"])
+        spamwriter.writerow(["Filenames", "SolutionFound", "Search Time", "Relevant Atoms", "Deterministic Actions", "Memory used SLURM (kB)", "Memory used \\time (kB)", "Memory limit"])
         for x in range(len(fileNames)):
-            spamwriter.writerow([fileNames[x], solutionFounds[x], searchTimes[x], relevantAtoms[x], deterministicActions[x], memorysUsed[x], memoryLimits[x]])
+            spamwriter.writerow([fileNames[x], solutionFounds[x], searchTimes[x], relevantAtoms[x], deterministicActions[x], memorysUsed[x], memorysUsedTime[x], memoryLimits[x]])
             

@@ -11,15 +11,16 @@ translation_directory = "../../FD-5/fd-t-output-11-27"
 output_directory = "../BFWS-Public/FD"
 plan_directoryFilter = "../../BFWS-Public/FD"
 plan_directory = "../BFWS-Public/FD"
-time = "0:20:00"
+time = "0:30:00"
 partition = "small-short"
-mem = "35G"
+mem = "50G"
 timeLimit = "3600"
 memoryLimit = "30000"
 memoryLimit2 = "80000"
 
 planIndexes = []
 commands = ["bfws", "bfws_f5", "bfws_f5_anytime_fd_singularity", "bfws_anytime_fd_singularity"]
+commands = ["bfws"]
 for command in commands:
     planIndexes = []
     indexes = []
@@ -35,22 +36,24 @@ for command in commands:
 
     print(planIndexes)
 
-    for file in os.scandir(translation_directory):
+    for file in os.scandir(f"../{output_directory}/bfws-{command}/output-time"):
         path = file.path #os.fsdecode(file)
         f = open(path)
         filename = (path.split("/")[-1]).split(".")[0] #.split("_")[1]
 
         translatorPeakMemory = 0
-
-        if filename in planIndexes:
-            continue
+        planFound = False
+        relevantAtoms = False
 
         for x in f:    
-            if "Translator peak memory" in x:
-                translatorPeakMemory = x.split(" ")[3]
+            if "Plan found with cost:" in x:
+                planFound = True
+                break
+            if "relevant atoms" in x:
+                relevantAtoms = True
 
-        #if int(translatorPeakMemory) != 0 and int(translatorPeakMemory) < 40000000:
-        indexes.append(filename)
+        if not planFound and relevantAtoms:
+            indexes.append(filename)
 
     print(len(indexes))
 

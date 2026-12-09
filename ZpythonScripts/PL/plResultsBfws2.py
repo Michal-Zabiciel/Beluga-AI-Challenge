@@ -10,9 +10,10 @@ runOutOfTimes = []
 exitCodes = []
 totalTimes = []
 timeLimits = []
+peakTimes = []
 
 inputPath = "../../PL-results/pl-t-bfws/bfws2/hmax/full_reducer"
-outputPath = "../../ZcsvFiles/pl-output-bfws2-11-30.csv"
+outputPath = "../../ZcsvFiles/PL/pl-output-bfws2-12-09.csv"
 
     
 for file in os.scandir(inputPath):
@@ -36,6 +37,7 @@ for file in os.scandir(inputPath):
     exitCodeB = False
     totalTimeB = False
     timeLimitB = False
+    peakTime = 0
     
     for x in f:
         if "Total number of atoms in the initial state" in x:
@@ -69,6 +71,10 @@ for file in os.scandir(inputPath):
         if "Total time" in x:
             totalTimeB = True
             totalTimes.append(x.split(":")[1].replace("\n", ""))
+        if "s, " in x:
+            peakTime = x.split(" ")[-3].replace("t=", "").replace("s","").replace(",","")
+
+    peakTimes.append(peakTime)
 
     if not atomsIS: atomsIScounts.append("")
     if not hAddB: hAdds.append("")
@@ -87,9 +93,9 @@ for file in os.scandir(inputPath):
 
 with open(outputPath, 'w', newline='') as csvfile:
     spamwriter = csv.writer(csvfile, delimiter=',')
-    spamwriter.writerow(["Filenames", "Atoms in initial state", "Initial h-add value of the task", "Peak memory in KB", "Iteration ran out of time", "Time limit", "Total time", "Exit code"])
+    spamwriter.writerow(["Filenames", "Atoms in initial state", "Peak memory in KB", "Iteration ran out of time", "Time limit", "Peak recorded time (s)", "Total time", "Exit code"])
     print(f"file count : {len(fileNames)}")
     print(f"atomsIScount count : {len(atomsIScounts)}")
     print(len(fileNames))
     for x in range(len(fileNames)):
-        spamwriter.writerow([fileNames[x], atomsIScounts[x], hAdds[x], peakMemorys[x], runOutOfTimes[x], timeLimits[x], totalTimes[x], exitCodes[x]])
+        spamwriter.writerow([fileNames[x], atomsIScounts[x], peakMemorys[x], runOutOfTimes[x], timeLimits[x], peakTimes[x], totalTimes[x], exitCodes[x]])
