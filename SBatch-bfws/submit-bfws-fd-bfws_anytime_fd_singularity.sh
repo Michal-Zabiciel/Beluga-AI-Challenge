@@ -2,7 +2,7 @@
 #SBATCH --job-name=bfws-bfws_anytime_fd_singularity
 #SBATCH --output=bfwsbfws_anytime_fd_singularity.out
 #SBATCH --error=bfwsbfws_anytime_fd_singularity.err
-#SBATCH --time=0:20:00
+#SBATCH --time=0:10:00
 #SBATCH --partition=small-short
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1

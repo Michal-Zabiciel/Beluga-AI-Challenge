@@ -2,7 +2,7 @@
 #SBATCH --job-name=bfws-bfws_f5
 #SBATCH --output=bfwsbfws_f5.out
 #SBATCH --error=bfwsbfws_f5.err
-#SBATCH --time=0:20:00
+#SBATCH --time=0:10:00
 #SBATCH --partition=small-short
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
