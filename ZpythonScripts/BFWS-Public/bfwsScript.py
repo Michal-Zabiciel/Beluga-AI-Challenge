@@ -8,12 +8,12 @@ import shutil
 indexesLarge = []
 
 translation_directory = "../../FD-5/fd-t-output-11-27"
-output_directory = "./BFWS-Public/FD"
+output_directory = "../BFWS-Public/FD"
 plan_directoryFilter = "../../BFWS-Public/FD"
-plan_directory = "./BFWS-Public/FD"
+plan_directory = "../BFWS-Public/FD"
 time = "0:20:00"
 partition = "small-short"
-mem = "36G"
+mem = "35G"
 timeLimit = "3600"
 memoryLimit = "30000"
 memoryLimit2 = "80000"
@@ -26,12 +26,12 @@ for command in commands:
   
     directory = plan_directoryFilter + "/bfws-" + command + "/plans"
 
-    if os.path.isdir(directory):
+    '''if os.path.isdir(directory):
         for file in os.scandir(directory):
             path = file.path #os.fsdecode(file)
             f = open(path)
             filename = (path.split("/")[-1]).split(".")[0] #.split("_")[1]
-            planIndexes.append(filename)
+            planIndexes.append(filename)'''
 
     print(planIndexes)
 
@@ -55,7 +55,7 @@ for command in commands:
     print(len(indexes))
 
 
-    script = open("../../submit-bfws-fd-" + command + ".sh", "w")
+    script = open("../../SBatch-bfws/submit-bfws-fd-" + command + ".sh", "w")
     script.write("#!/bin/bash\n")
     script.write("#SBATCH --job-name=bfws-" + command  + "\n")
     script.write("#SBATCH --output=bfws" + command + ".out\n")
@@ -64,20 +64,21 @@ for command in commands:
     script.write("#SBATCH --partition=" + partition +"\n")
     script.write("#SBATCH --ntasks=1\n")
     script.write("#SBATCH --cpus-per-task=1\n")
-    script.write("#SBATCH --mem-per-cpu=" + mem + "\n")
+    script.write("#SBATCH --mem=" + mem + "\n")
+    script.write("#SBATCH --acctg-freq=task=30")
     script.write("#SBATCH --array=")
     for i in indexes:
         script.write(f"{i},")
-    script.write("%100\n")
+    script.write("%25\n")
     #script.write("source='" + sa_directory + "'\n")
     script.write("module load apptainer\n")
     script.write("toutput='" + output_directory + "'\n")
-    script.write(f"mkdir -p {output_directory}/{command}/output \n")
-    script.write(f"mkdir -p {plan_directory}/{command}/plans \n")
+    script.write(f"mkdir -p {output_directory}/bfws-{command}/output-time \n")
+    script.write(f"mkdir -p {plan_directory}/bfws-{command}/plans \n")
     script.write("txt=\"$SLURM_ARRAY_TASK_ID.txt\"\n")
     script.write("pddl=\"$SLURM_ARRAY_TASK_ID.pddl\"\n")
     script.write("plan=\"$SLURM_ARRAY_TASK_ID.plan\"\n")
     script.write(f"echo solving $SLURM_ARRAY_TASK_ID\n")
-    script.write(f"apptainer exec ./bfws.sif python3 ./BFWS-public/fd-version/{command}.py ./problem-instances-stripped/domain.pddl ./problem-instances-stripped/$pddl {plan_directory}/bfws-{command}/plans/$plan > {output_directory}/bfws-{command}/output/$txt \n")
+    script.write(f"apptainer exec ../bfws-time.sif /usr/bin/time -a -o {output_directory}/bfws-{command}/output-time/$txt -v python3 ../BFWS-public/fd-version/{command}.py ../problem-instances-stripped/domain.pddl ../problem-instances-stripped/$pddl {plan_directory}/bfws-{command}/plans/$plan > {output_directory}/bfws-{command}/output-time/$txt \n")
 
     script.close()
