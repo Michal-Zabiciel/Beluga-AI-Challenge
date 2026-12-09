@@ -65,7 +65,7 @@ for command in commands:
     script.write("#SBATCH --ntasks=1\n")
     script.write("#SBATCH --cpus-per-task=1\n")
     script.write("#SBATCH --mem=" + mem + "\n")
-    script.write("#SBATCH --acctg-freq=task=30")
+    script.write("#SBATCH --acctg-freq=task=30\n")
     script.write("#SBATCH --array=")
     for i in indexes:
         script.write(f"{i},")
