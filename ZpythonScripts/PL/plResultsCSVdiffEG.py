@@ -62,9 +62,14 @@ for algorithm_folder in os.scandir(inputPath):
                         results[filename][algorithm][evaluator][generator]["Initial h-add value of the task"] = hAdd
                     if "KB" in x:
                         memoryB = True
-                        memory = int(x.split(" ")[-2])
-                        if memory > peakMemory:
-                            peakMemory = memory
+                        print(x)
+                        memory = x.split(" ")[-2]
+                        try: 
+                            memory = int(memory)
+                            if memory > peakMemory:
+                                peakMemory = memory
+                        except ValueError:
+                            continue
                     if "Peak memory usage" in x:
                         peakMemory = int(x.split(" ")[-2])
                     if "Iteration ran out of time" in x:
@@ -155,7 +160,7 @@ with open(outputPath, 'w', newline='') as csvfile:
                     row = [f"{algorithm.replace("alt-bfws","ab").replace(" ","")}/{evaluator}/{generator}"]
                     row.append(filename)
                     for h in headers:
-                        row.append(data[algorithm][evaluator][generator].get(h, ""))
+                        row.append(data.get(algorithm, {}).get(evaluator, {}).get(generator, {}).get(h, ""))
                     spamwriter.writerow(row)
 
 
