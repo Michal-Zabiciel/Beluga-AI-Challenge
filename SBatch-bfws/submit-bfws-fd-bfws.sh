@@ -16,4 +16,4 @@ txt="$SLURM_ARRAY_TASK_ID.txt"
 pddl="$SLURM_ARRAY_TASK_ID.pddl"
 plan="$SLURM_ARRAY_TASK_ID.plan"
 echo solving $SLURM_ARRAY_TASK_ID
-apptainer exec ../bfws-time.sif /usr/bin/time -a -o ../BFWS-Public/FD/bfws-bfws/output-time/$txt -v python3 ../BFWS-public/fd-version/bfws.py ../problem-instances-modified/domain.pddl ../problem-instances-modified/$pddl ../BFWS-Public/FD/bfws-bfws/plans/$plan > ../BFWS-Public/FD/bfws-bfws/output-time-modified/$txt 
+apptainer exec ../bfws-time.sif /usr/bin/time -a -o ../BFWS-Public/FD/bfws-bfws/output-time/$txt -v python3 ../BFWS-public/fd-version/bfws.py ../problem-instances-modified/domain.pddl ../problem-instances-modified/$pddl ../BFWS-Public/FD/bfws-bfws/plans-modified/$plan > ../BFWS-Public/FD/bfws-bfws/output-time-modified/$txt 
