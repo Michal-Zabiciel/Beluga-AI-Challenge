@@ -42,7 +42,6 @@
 		n38 - num
 		; trailers:
 		beluga_trailer_1 - trailer
-		beluga_trailer_2 - trailer
 		factory_trailer_1 - trailer
 		; Racks:
 		rack00 - rack
@@ -1518,8 +1517,6 @@
 		; trailers (Beluga side):
 		(empty beluga_trailer_1)
 		(at-side beluga_trailer_1 bside)
-		(empty beluga_trailer_2)
-		(at-side beluga_trailer_2 bside)
 		; trailers (Factory side):
 		(empty factory_trailer_1)
 		(at-side factory_trailer_1 fside)

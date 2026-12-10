@@ -41,11 +41,7 @@
 		n39 - num
 		; trailers:
 		beluga_trailer_1 - trailer
-		beluga_trailer_2 - trailer
-		beluga_trailer_3 - trailer
 		factory_trailer_1 - trailer
-		factory_trailer_2 - trailer
-		factory_trailer_3 - trailer
 		; Racks:
 		rack00 - rack
 		rack01 - rack
@@ -572,17 +568,9 @@
 		; trailers (Beluga side):
 		(empty beluga_trailer_1)
 		(at-side beluga_trailer_1 bside)
-		(empty beluga_trailer_2)
-		(at-side beluga_trailer_2 bside)
-		(empty beluga_trailer_3)
-		(at-side beluga_trailer_3 bside)
 		; trailers (Factory side):
 		(empty factory_trailer_1)
 		(at-side factory_trailer_1 fside)
-		(empty factory_trailer_2)
-		(at-side factory_trailer_2 fside)
-		(empty factory_trailer_3)
-		(at-side factory_trailer_3 fside)
 		; Racks 6
 		; Rack:rack00
 		(empty rack00)

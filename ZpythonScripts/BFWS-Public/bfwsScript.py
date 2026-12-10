@@ -49,10 +49,8 @@ for command in commands:
             if "Plan found with cost:" in x:
                 planFound = True
                 break
-            if "relevant atoms" in x:
-                relevantAtoms = True
 
-        if not planFound and relevantAtoms:
+        if planFound:
             indexes.append(filename)
 
     print(len(indexes))

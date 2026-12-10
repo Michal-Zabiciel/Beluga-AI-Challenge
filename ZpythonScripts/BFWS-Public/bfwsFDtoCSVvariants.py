@@ -3,7 +3,7 @@ import os
 import re
 
 
-commands = ["bfws-bfws_f5", "bfws-bfws_f5_anytime_fd_singularity", "bfws-bfws_anytime_fd_singularity"]
+#commands = ["bfws-bfws_f5", "bfws-bfws_f5_anytime_fd_singularity", "bfws-bfws_anytime_fd_singularity"]
 commands = ["bfws-bfws"]
 
 for command in commands:
@@ -39,8 +39,11 @@ for command in commands:
         memoryUsed = 0.0
         memoryUsedTime = 0.0
         memoryLimit = 0
+        if filename == "25":
+            print("hello")
         for x in f:
             if "Plan found with cost: NOTFOUND" in x:
+                solutionFound = "NOTFOUND"
                 continue
             if "Plan found with cost:" in x:
                 solutionFound = True
@@ -65,6 +68,8 @@ for command in commands:
                 if match is not None:
                     memoryLimit = float(match.group(1))
             if "Maximum resident set size (kbytes):" in x:
+                if filename == "25":
+                    print(x.split(":")[-1].replace("\n","").replace(" ", ""))
                 memoryUsedTime = x.split(":")[-1].replace("\n","").replace(" ", "")
                 
                 

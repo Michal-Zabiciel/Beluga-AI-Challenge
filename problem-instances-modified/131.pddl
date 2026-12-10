@@ -45,7 +45,6 @@
 		; trailers:
 		beluga_trailer_1 - trailer
 		factory_trailer_1 - trailer
-		factory_trailer_2 - trailer
 		; Racks:
 		rack00 - rack
 		rack01 - rack
@@ -682,8 +681,6 @@
 		; trailers (Factory side):
 		(empty factory_trailer_1)
 		(at-side factory_trailer_1 fside)
-		(empty factory_trailer_2)
-		(at-side factory_trailer_2 fside)
 		; Racks 6
 		; Rack:rack00
 		(empty rack00)
