@@ -7,9 +7,9 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem-per-cpu=10G
-#SBATCH --array=23,%5
+#SBATCH --array=123%5
 mkdir -p ../PL-results/differentEG
-SLURM_ARRAY_TASK_ID=23
+SLURM_ARRAY_TASK_ID=123
 txt="$SLURM_ARRAY_TASK_ID.txt"
 mkdir -p ../PL-results/differentEG/alt-bfws1/add/join
 if [ ! -f "../PL-results/differentEG/alt-bfws1/add/join/$txt" ] || ! grep -q "Plan length" "../PL-results/differentEG/alt-bfws1/add/join/$txt" ; then
