@@ -34,6 +34,8 @@ for algorithm_folder in os.scandir(inputPath):
                 generators.append(generator)
 
             for file in os.scandir(inputPath + "/" + algorithm + "/" + evaluator + "/" + generator):
+                if ".txt" not in file.path:
+                    continue
                 filename = file.path.split("/")[-1].replace(".txt", "")
                 if filename not in results:
                     results[filename] = {}
@@ -53,6 +55,11 @@ for algorithm_folder in os.scandir(inputPath):
                 txtFile = open(file.path)
 
                 for x in txtFile:
+                    if "beluga beluga-problem" in x:
+                        belugaProblem = x.split("_")[1]
+                        if belugaProblem != filename:
+                            print(f"{filename} of {algorithm}{evaluator}{generator} might be wrong")
+                            break
                     if "Total number of atoms in the initial state" in x:
                         atomsIS = True
                         atomsIScount = x.split(":")[1].replace("\n", "")
@@ -62,7 +69,6 @@ for algorithm_folder in os.scandir(inputPath):
                         results[filename][algorithm][evaluator][generator]["Initial h-add value of the task"] = hAdd
                     if "KB" in x:
                         memoryB = True
-                        print(x)
                         memory = x.split(" ")[-2]
                         try: 
                             memory = int(memory)
@@ -86,7 +92,6 @@ for algorithm_folder in os.scandir(inputPath):
                         results[filename][algorithm][evaluator][generator]["Error code"] = x.split(" ")[-1].replace(".\n", "")
                     if "Expanded" in x and "until last jump" not in x:
                         results[filename][algorithm][evaluator][generator]["Expanded"] = x.split(" ")[-2]
-                        print(x.split(" ")[-2])
                     if "Reopened" in x and "until last jump" not in x:
                         results[filename][algorithm][evaluator][generator]["Reopened"] = x.split(" ")[-2]
                     if "Evaluated" in x and "until last jump" not in x:
@@ -96,8 +101,9 @@ for algorithm_folder in os.scandir(inputPath):
                     if "Generated" in x and "until last jump" not in x:
                         results[filename][algorithm][evaluator][generator]["Generated"] = x.split(" ")[-2]
                     
-
-                if not atomsIS: results[filename][algorithm][evaluator][generator]["Atoms in initial state"] = ""
+                if belugaProblem != filename:
+                    os.remove(file.path)
+                '''if not atomsIS: results[filename][algorithm][evaluator][generator]["Atoms in initial state"] = ""
 
                 results[filename][algorithm][evaluator][generator].setdefault("Initial h-add value of the task", "")
                 results[filename][algorithm][evaluator][generator].setdefault("Error code", "")
@@ -106,7 +112,7 @@ for algorithm_folder in os.scandir(inputPath):
                 results[filename][algorithm][evaluator][generator].setdefault("Evaluated", "")
                 results[filename][algorithm][evaluator][generator].setdefault("Evaluations", "")
                 results[filename][algorithm][evaluator][generator].setdefault("Generated", "")
-                results[filename][algorithm][evaluator][generator].setdefault("Plan length", "")
+                results[filename][algorithm][evaluator][generator].setdefault("Plan length", "")'''
 
 
                 if memoryB:
@@ -152,7 +158,6 @@ with open(outputPath, 'w', newline='') as csvfile:
 
     spamwriter.writerow(header)
 
-    print(f"count: {len(results)}")
 
     for filename, data in results.items():
         for algorithm in algorithms:
