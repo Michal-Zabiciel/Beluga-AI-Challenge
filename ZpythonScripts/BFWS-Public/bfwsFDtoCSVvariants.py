@@ -8,8 +8,8 @@ commands = ["bfws-bfws"]
 
 for command in commands:
     count = 0
-    inputPath = f"../../BFWS-Public/FD/{command}/output-time"
-    outputPath2 = f"../../ZcsvFiles/BFWS-Public/FD/bfws-fd-{command}-12-06.csv"
+    inputPath = f"../../BFWS-Public/FD/{command}/output-time-modified"
+    outputPath2 = f"../../ZcsvFiles/BFWS-Public/FD/bfws-fd-{command}-modified-12-12.csv"
     fileNames = []
     solutionFounds = []
     timeLimits = []

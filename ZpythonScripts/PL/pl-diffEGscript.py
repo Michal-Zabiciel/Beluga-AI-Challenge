@@ -18,13 +18,13 @@ for solvedInstance in os.scandir("../../FD-5/pl-output-11-8"):
         if "Total time" in x:
             time = x.split(" ")[-1]
 
-    if solutionFound and time != 0.0 and float(time) < 600:
+    if solutionFound and time != 0.0 and float(time) < 300:
         indexes.append(solvedInstance.path.split("/")[-1].replace(".txt", ""))
         
 
 x = 1
-time = "00:12:00"
-timeLimit = "600"
+time = "00:25:00"
+timeLimit = "80"
 script = open("../../Sbatch-PL/submitPL-differentEG" + str(x) + ".sh", "w")
 partition = "small-short"
 mem = "10G"
@@ -42,7 +42,7 @@ script.write("#SBATCH --mem-per-cpu=" + mem + "\n")
 script.write("#SBATCH --array=")
 for i in indexes:
         script.write(f"{i},")
-script.write("%50\n")
+script.write("%100\n")
 script.write(f"mkdir -p {output_directory}\n")
 
 #script.write("SLURM_ARRAY_TASK_ID=23\n")
@@ -55,6 +55,6 @@ for algorithm in algorithms:
             script.write(f"mkdir -p {output_directory}/{algorithm}/{evaluator}/{generator}\n")
             script.write(f"if [ ! -f \"{output_directory}/{algorithm}/{evaluator}/{generator}/$txt\" ] || ! grep -q \"Plan length\" \"{output_directory}/{algorithm}/{evaluator}/{generator}/$txt\" ; then\n")
             script.write(f"echo $SLURM_ARRAY_TASK_ID\n")
-            script.write(f"/usr/bin/time -a -o {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.txt ")
-            script.write(f"../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s {algorithm} -e {evaluator} -g {generator} --time-limit {timeLimit} > {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.txt\n")
+            script.write(f"/usr/bin/time -a -o {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.txt -v ")
+            script.write(f"../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s {algorithm} -e {evaluator} -g {generator} --translator-output-file {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.lifted --time-limit {timeLimit} > {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.txt\n")
             script.write(f"fi\n")

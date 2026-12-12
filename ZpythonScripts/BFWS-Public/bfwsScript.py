@@ -36,7 +36,7 @@ for command in commands:
 
     print(planIndexes)
 
-    for file in os.scandir(f"../{output_directory}/bfws-{command}/output-time"):
+    for file in os.scandir(f"../{output_directory}/bfws-{command}/output-time-modified"):
         path = file.path #os.fsdecode(file)
         f = open(path)
         filename = (path.split("/")[-1]).split(".")[0] #.split("_")[1]
@@ -51,11 +51,15 @@ for command in commands:
                 break
 
         if planFound:
-            indexes.append(filename)
+            planIndexes.append(int(filename))
+
+    print(len(planIndexes))
+
+    for x in range(269):
+        if x not in planIndexes:
+            indexes.append(x)
 
     print(len(indexes))
-
-
     script = open("../../SBatch-bfws/submit-bfws-fd-" + command + ".sh", "w")
     script.write("#!/bin/bash\n")
     script.write("#SBATCH --job-name=bfws-" + command  + "\n")
@@ -79,6 +83,6 @@ for command in commands:
     script.write("pddl=\"$SLURM_ARRAY_TASK_ID.pddl\"\n")
     script.write("plan=\"$SLURM_ARRAY_TASK_ID.plan\"\n")
     script.write(f"echo solving $SLURM_ARRAY_TASK_ID\n")
-    script.write(f"apptainer exec ../bfws-time.sif /usr/bin/time -a -o {output_directory}/bfws-{command}/output-time/$txt -v python3 ../BFWS-public/fd-version/{command}.py ../problem-instances-modified/domain.pddl ../problem-instances-modified/$pddl {plan_directory}/bfws-{command}/plans/$plan > {output_directory}/bfws-{command}/output-time-modified/$txt \n")
+    script.write(f"apptainer exec ../bfws-time.sif /usr/bin/time -a -o {output_directory}/bfws-{command}/output-time-modified/$txt -v python3 ../BFWS-public/fd-version/{command}.py ../problem-instances-modified/domain.pddl ../problem-instances-modified/$pddl {plan_directory}/bfws-{command}/plans-modified/$plan > {output_directory}/bfws-{command}/output-time-modified/$txt \n")
 
     script.close()
