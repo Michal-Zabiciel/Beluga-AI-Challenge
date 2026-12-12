@@ -21,6 +21,13 @@ outputPath = "../../ZcsvFiles/PL/pl-output-differentEG-12-10.csv"
 for algorithm_folder in os.scandir(inputPath):
     path = algorithm_folder.path 
     algorithm = (path.split("/")[-1])
+    
+    print(algorithm)
+
+    if algorithm == "alt-bfws2":
+        continue
+
+    print(algorithm)
     algorithms.append(algorithm)
 
     for evaluator_folder in os.scandir(inputPath + "/" + algorithm):
@@ -170,34 +177,36 @@ with open(outputPath, 'w', newline='') as csvfile:
                     spamwriter.writerow(row)
 
 
-    
-    row = [""]
     average = 0
     sumOfAverages = 0
     averageCount = 0
 
-    '''for algorithm in algorithms:
-        for evaluator in evaluators:
-            for generator in generators:
-                average = 0
-                sumOfFiles = 0
-                count = 0
-                for filename, data in results.items():
-                    sumOfFiles += float(data[algorithm][evaluator][generator].get("Total time", "0.0"))
-                    if float(data[algorithm][evaluator][generator].get("Total time", "0.0")) != 0.0:
-                        count += 1
+    '''indexes = []
+    row = [""]
+    average = 0
+    sumOfFiles = 0
+    count = 0
+    
+    for filename, data in results.items():
+        for algorithm in algorithms:
+            for evaluator in evaluators:
+                for generator in generators:
+                    sumOfFiles += float(data.get(algorithm, {}).get(evaluator, {}).get(generator, {}).get("Total time", "0.0"))
+                    if float(data.get(algorithm, {}).get(evaluator, {}).get(generator, {}).get("Total time", "0.0")) == 0.0:
+                        break 
+                        break
+                        break 
 
-                if count != 0.0 and count > 8:
+
+    for algorithm in algorithms:
+            for evaluator in evaluators:
+                for generator in generators:
+                    for filename, data in results.items():
+                    if float(data.get(algorithm, {}).get(evaluator, {}).get(generator, {}).get("Total time", "0.0")) == 0.0:
+                    if count != 0.0 and count == 16:
                     average = sumOfFiles / count
                     print(average)
                     sumOfAverages += average
                     averageCount += 1
                     row.append(average)
-                    if (average < 12.0):
-                        print(f"Algorithm {algorithm}, evaluator {evaluator}, generator {generator}")
-                        script.write(f"mkdir -p {output_directory}/{algorithm}/{evaluator}/{generator}\n")
-                        script.write(f"../../powerlifted/./powerlifted.py -i $input -s {algorithm} -e {evaluator} -g {generator} --time-limit 500 > $toutput/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.txt\n")
-                else:
-                    row.append("")
-                    
-    spamwriter.writerow(row)'''
+                    spamwriter.writerow(row)'''

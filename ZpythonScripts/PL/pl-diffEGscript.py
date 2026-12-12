@@ -1,7 +1,7 @@
 import os
 
 results = {}
-algorithms = ["alt-bfws1", "alt-bfws2"]
+algorithms = ["alt-bfws1"]
 evaluators = ["add", "rff"]
 generators = ["join", "ordered_join", "full_reducer", "yannakakis"]
 belugaProblems = []
@@ -18,16 +18,16 @@ for solvedInstance in os.scandir("../../FD-5/pl-output-11-8"):
         if "Total time" in x:
             time = x.split(" ")[-1]
 
-    if solutionFound and time != 0.0 and float(time) < 300:
+    if solutionFound and time != 0.0 and float(time) < 3600:
         indexes.append(solvedInstance.path.split("/")[-1].replace(".txt", ""))
         
 
 x = 1
-time = "01:30:00"
-timeLimit = "330"
+time = "048:30:00"
+timeLimit = "1800"
 script = open("../../Sbatch-PL/submitPL-differentEG" + str(x) + ".sh", "w")
 partition = "small-short"
-mem = "5G"
+mem = "12G"
 output_directory="../PL-results/differentEG"
 
 script.write("#!/bin/bash\n")
