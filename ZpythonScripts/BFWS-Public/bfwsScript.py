@@ -51,15 +51,29 @@ for command in commands:
                 break
 
         if planFound:
-            planIndexes.append(int(filename))
+            planIndexes.append(filename)
 
     print(len(planIndexes))
 
-    for x in range(269):
-        if x not in planIndexes:
-            indexes.append(x)
+    for file in os.scandir(f"../{output_directory}/bfws-{command}/output-time"):
+        path = file.path
+        filename = (path.split("/")[-1]).split(".")[0]
+        f = open(path)
 
-    print(len(indexes))
+        relevantAtom = 0
+
+        for x in f:
+            if "relevant atoms" in x:
+                relevantAtom = x.split(" ")[0]
+
+        if filename not in planIndexes and relevantAtom != 0 and int(relevantAtom) < 12000000:
+            print(relevantAtom)
+            if filename == "50":
+                print(f"HALO {relevantAtom}")
+            indexes.append(filename)
+
+    print(f"tyle indeksow {len(indexes)}")
+    print(indexes)
     script = open("../../SBatch-bfws/submit-bfws-fd-" + command + ".sh", "w")
     script.write("#!/bin/bash\n")
     script.write("#SBATCH --job-name=bfws-" + command  + "\n")
