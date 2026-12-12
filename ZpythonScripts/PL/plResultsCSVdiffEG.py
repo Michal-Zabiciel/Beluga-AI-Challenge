@@ -136,6 +136,7 @@ with open(outputPath, 'w', newline='') as csvfile:
         ]'''
 
     headers = [
+        "Error code",
         "Total time",
         "Expanded",
         "Reopened",
