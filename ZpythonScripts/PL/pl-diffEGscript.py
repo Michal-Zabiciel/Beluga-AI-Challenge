@@ -23,9 +23,10 @@ for solvedInstance in os.scandir("../../FD-5/pl-output-11-8"):
         
 
 x = 1
-time = "048:30:00"
-timeLimit = "1800"
+time = "03:00:00"
+timeLimit = "2400"
 script = open("../../Sbatch-PL/submitPL-differentEG" + str(x) + ".sh", "w")
+script2 = open("../../Sbatch-PL/submitPL-differentEG2" + str(x) + ".sh", "w")
 partition = "small-short"
 mem = "12G"
 output_directory="../PL-results/differentEG"
@@ -50,11 +51,40 @@ script.write(f"mkdir -p {output_directory}\n")
 script.write("txt=\"$SLURM_ARRAY_TASK_ID.txt\"\n")
 
 for algorithm in algorithms:
-    for evaluator in evaluators:
-        for generator in generators:
-            script.write(f"mkdir -p {output_directory}/{algorithm}/{evaluator}/{generator}\n")
-            script.write(f"if [ ! -f \"{output_directory}/{algorithm}/{evaluator}/{generator}/$txt\" ]|| ! grep -q \"beluga-problem_$SLURM_ARRAY_TASK_ID\" \"{output_directory}/{algorithm}/{evaluator}/{generator}/$txt\" || ! grep -q \"Plan length\" \"{output_directory}/{algorithm}/{evaluator}/{generator}/$txt\" ; then\n")
-            script.write(f"echo $SLURM_ARRAY_TASK_ID\n")
-            script.write(f"/usr/bin/time -a -o {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.txt -v ")
-            script.write(f"../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s {algorithm} -e {evaluator} -g {generator} --translator-output-file {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.lifted --time-limit {timeLimit} > {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.txt\n")
-            script.write(f"fi\n")
+    evaluator = "add"
+    for generator in generators:
+        script.write(f"mkdir -p {output_directory}/{algorithm}/{evaluator}/{generator}\n")
+        script.write(f"if [ ! -f \"{output_directory}/{algorithm}/{evaluator}/{generator}/$txt\" ]|| ! grep -q \"beluga-problem_$SLURM_ARRAY_TASK_ID\" \"{output_directory}/{algorithm}/{evaluator}/{generator}/$txt\" || ! grep -q \"Plan length\" \"{output_directory}/{algorithm}/{evaluator}/{generator}/$txt\" ; then\n")
+        script.write(f"echo $SLURM_ARRAY_TASK_ID  {output_directory}/{algorithm}/{evaluator}/{generator}\n")
+        script.write(f"/usr/bin/time -a -o {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.txt -v ")
+        script.write(f"../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s {algorithm} -e {evaluator} -g {generator} --translator-output-file {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.lifted --time-limit {timeLimit} > {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.txt\n")
+        script.write(f"fi\n")
+
+script2.write("#!/bin/bash\n")
+script2.write("#SBATCH --job-name=differentS-" + str(x) + "\n")
+script2.write("#SBATCH --output=differentS-" + str(x) + ".out\n")
+script2.write("#SBATCH --error=differentS-" + str(x) + ".err\n")
+script2.write("#SBATCH --time=" + time + "\n")
+script2.write("#SBATCH --partition=" + partition +"\n")
+script2.write("#SBATCH --ntasks=1\n")
+script2.write("#SBATCH --cpus-per-task=1\n")
+script2.write("#SBATCH --mem-per-cpu=" + mem + "\n")
+script2.write("#SBATCH --array=")
+for i in indexes:
+        script2.write(f"{i},")
+script2.write("%100\n")
+script2.write(f"mkdir -p {output_directory}\n")
+
+#script2.write("SLURM_ARRAY_TASK_ID=23\n")
+
+script2.write("txt=\"$SLURM_ARRAY_TASK_ID.txt\"\n")
+
+for algorithm in algorithms:
+    evaluator = "rff"
+    for generator in generators:
+        script2.write(f"mkdir -p {output_directory}/{algorithm}/{evaluator}/{generator}\n")
+        script2.write(f"if [ ! -f \"{output_directory}/{algorithm}/{evaluator}/{generator}/$txt\" ]|| ! grep -q \"beluga-problem_$SLURM_ARRAY_TASK_ID\" \"{output_directory}/{algorithm}/{evaluator}/{generator}/$txt\" || ! grep -q \"Plan length\" \"{output_directory}/{algorithm}/{evaluator}/{generator}/$txt\" ; then\n")
+        script.write(f"echo $SLURM_ARRAY_TASK_ID  {output_directory}/{algorithm}/{evaluator}/{generator}\n")
+        script2.write(f"/usr/bin/time -a -o {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.txt -v ")
+        script2.write(f"../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s {algorithm} -e {evaluator} -g {generator} --translator-output-file {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.lifted --time-limit {timeLimit} > {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.txt\n")
+        script2.write(f"fi\n")

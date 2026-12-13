@@ -176,6 +176,18 @@ with open(outputPath, 'w', newline='') as csvfile:
                         row.append(data.get(algorithm, {}).get(evaluator, {}).get(generator, {}).get(h, ""))
                     spamwriter.writerow(row)
 
+    for algorithm in algorithms:
+            for evaluator in evaluators:
+                for generator in generators:
+                    row = [f"{algorithm.replace("alt-bfws","ab").replace(" ","")}/{evaluator}/{generator}"]
+                    solved = 0
+                    for filename, data in results.items():
+                        code = data.get(algorithm, {}).get(evaluator, {}).get(generator, {}).get("Error code", "-1")
+                        if code == 0 or code == "0":
+                            solved += 1
+                    row.append(solved)
+                    spamwriter.writerow(row)
+
 
     average = 0
     sumOfAverages = 0

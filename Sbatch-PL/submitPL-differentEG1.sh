@@ -2,7 +2,7 @@
 #SBATCH --job-name=differentS-1
 #SBATCH --output=differentS-1.out
 #SBATCH --error=differentS-1.err
-#SBATCH --time=04:30:00
+#SBATCH --time=03:00:00
 #SBATCH --partition=small-short
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
@@ -12,41 +12,25 @@ mkdir -p ../PL-results/differentEG
 txt="$SLURM_ARRAY_TASK_ID.txt"
 mkdir -p ../PL-results/differentEG/alt-bfws1/add/join
 if [ ! -f "../PL-results/differentEG/alt-bfws1/add/join/$txt" ]|| ! grep -q "beluga-problem_$SLURM_ARRAY_TASK_ID" "../PL-results/differentEG/alt-bfws1/add/join/$txt" || ! grep -q "Plan length" "../PL-results/differentEG/alt-bfws1/add/join/$txt" ; then
-echo $SLURM_ARRAY_TASK_ID
-/usr/bin/time -a -o ../PL-results/differentEG/alt-bfws1/add/join/$SLURM_ARRAY_TASK_ID.txt -v ../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s alt-bfws1 -e add -g join --translator-output-file ../PL-results/differentEG/alt-bfws1/add/join/$SLURM_ARRAY_TASK_ID.lifted --time-limit 1800 > ../PL-results/differentEG/alt-bfws1/add/join/$SLURM_ARRAY_TASK_ID.txt
+echo $SLURM_ARRAY_TASK_ID  ../PL-results/differentEG/alt-bfws1/add/join
+/usr/bin/time -a -o ../PL-results/differentEG/alt-bfws1/add/join/$SLURM_ARRAY_TASK_ID.txt -v ../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s alt-bfws1 -e add -g join --translator-output-file ../PL-results/differentEG/alt-bfws1/add/join/$SLURM_ARRAY_TASK_ID.lifted --time-limit 2400 > ../PL-results/differentEG/alt-bfws1/add/join/$SLURM_ARRAY_TASK_ID.txt
 fi
 mkdir -p ../PL-results/differentEG/alt-bfws1/add/ordered_join
 if [ ! -f "../PL-results/differentEG/alt-bfws1/add/ordered_join/$txt" ]|| ! grep -q "beluga-problem_$SLURM_ARRAY_TASK_ID" "../PL-results/differentEG/alt-bfws1/add/ordered_join/$txt" || ! grep -q "Plan length" "../PL-results/differentEG/alt-bfws1/add/ordered_join/$txt" ; then
-echo $SLURM_ARRAY_TASK_ID
-/usr/bin/time -a -o ../PL-results/differentEG/alt-bfws1/add/ordered_join/$SLURM_ARRAY_TASK_ID.txt -v ../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s alt-bfws1 -e add -g ordered_join --translator-output-file ../PL-results/differentEG/alt-bfws1/add/ordered_join/$SLURM_ARRAY_TASK_ID.lifted --time-limit 1800 > ../PL-results/differentEG/alt-bfws1/add/ordered_join/$SLURM_ARRAY_TASK_ID.txt
+echo $SLURM_ARRAY_TASK_ID  ../PL-results/differentEG/alt-bfws1/add/ordered_join
+/usr/bin/time -a -o ../PL-results/differentEG/alt-bfws1/add/ordered_join/$SLURM_ARRAY_TASK_ID.txt -v ../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s alt-bfws1 -e add -g ordered_join --translator-output-file ../PL-results/differentEG/alt-bfws1/add/ordered_join/$SLURM_ARRAY_TASK_ID.lifted --time-limit 2400 > ../PL-results/differentEG/alt-bfws1/add/ordered_join/$SLURM_ARRAY_TASK_ID.txt
 fi
 mkdir -p ../PL-results/differentEG/alt-bfws1/add/full_reducer
 if [ ! -f "../PL-results/differentEG/alt-bfws1/add/full_reducer/$txt" ]|| ! grep -q "beluga-problem_$SLURM_ARRAY_TASK_ID" "../PL-results/differentEG/alt-bfws1/add/full_reducer/$txt" || ! grep -q "Plan length" "../PL-results/differentEG/alt-bfws1/add/full_reducer/$txt" ; then
-echo $SLURM_ARRAY_TASK_ID
-/usr/bin/time -a -o ../PL-results/differentEG/alt-bfws1/add/full_reducer/$SLURM_ARRAY_TASK_ID.txt -v ../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s alt-bfws1 -e add -g full_reducer --translator-output-file ../PL-results/differentEG/alt-bfws1/add/full_reducer/$SLURM_ARRAY_TASK_ID.lifted --time-limit 1800 > ../PL-results/differentEG/alt-bfws1/add/full_reducer/$SLURM_ARRAY_TASK_ID.txt
+echo $SLURM_ARRAY_TASK_ID  ../PL-results/differentEG/alt-bfws1/add/full_reducer
+/usr/bin/time -a -o ../PL-results/differentEG/alt-bfws1/add/full_reducer/$SLURM_ARRAY_TASK_ID.txt -v ../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s alt-bfws1 -e add -g full_reducer --translator-output-file ../PL-results/differentEG/alt-bfws1/add/full_reducer/$SLURM_ARRAY_TASK_ID.lifted --time-limit 2400 > ../PL-results/differentEG/alt-bfws1/add/full_reducer/$SLURM_ARRAY_TASK_ID.txt
 fi
 mkdir -p ../PL-results/differentEG/alt-bfws1/add/yannakakis
 if [ ! -f "../PL-results/differentEG/alt-bfws1/add/yannakakis/$txt" ]|| ! grep -q "beluga-problem_$SLURM_ARRAY_TASK_ID" "../PL-results/differentEG/alt-bfws1/add/yannakakis/$txt" || ! grep -q "Plan length" "../PL-results/differentEG/alt-bfws1/add/yannakakis/$txt" ; then
-echo $SLURM_ARRAY_TASK_ID
-/usr/bin/time -a -o ../PL-results/differentEG/alt-bfws1/add/yannakakis/$SLURM_ARRAY_TASK_ID.txt -v ../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s alt-bfws1 -e add -g yannakakis --translator-output-file ../PL-results/differentEG/alt-bfws1/add/yannakakis/$SLURM_ARRAY_TASK_ID.lifted --time-limit 1800 > ../PL-results/differentEG/alt-bfws1/add/yannakakis/$SLURM_ARRAY_TASK_ID.txt
+echo $SLURM_ARRAY_TASK_ID  ../PL-results/differentEG/alt-bfws1/add/yannakakis
+/usr/bin/time -a -o ../PL-results/differentEG/alt-bfws1/add/yannakakis/$SLURM_ARRAY_TASK_ID.txt -v ../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s alt-bfws1 -e add -g yannakakis --translator-output-file ../PL-results/differentEG/alt-bfws1/add/yannakakis/$SLURM_ARRAY_TASK_ID.lifted --time-limit 2400 > ../PL-results/differentEG/alt-bfws1/add/yannakakis/$SLURM_ARRAY_TASK_ID.txt
 fi
-mkdir -p ../PL-results/differentEG/alt-bfws1/rff/join
-if [ ! -f "../PL-results/differentEG/alt-bfws1/rff/join/$txt" ]|| ! grep -q "beluga-problem_$SLURM_ARRAY_TASK_ID" "../PL-results/differentEG/alt-bfws1/rff/join/$txt" || ! grep -q "Plan length" "../PL-results/differentEG/alt-bfws1/rff/join/$txt" ; then
-echo $SLURM_ARRAY_TASK_ID
-/usr/bin/time -a -o ../PL-results/differentEG/alt-bfws1/rff/join/$SLURM_ARRAY_TASK_ID.txt -v ../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s alt-bfws1 -e rff -g join --translator-output-file ../PL-results/differentEG/alt-bfws1/rff/join/$SLURM_ARRAY_TASK_ID.lifted --time-limit 1800 > ../PL-results/differentEG/alt-bfws1/rff/join/$SLURM_ARRAY_TASK_ID.txt
-fi
-mkdir -p ../PL-results/differentEG/alt-bfws1/rff/ordered_join
-if [ ! -f "../PL-results/differentEG/alt-bfws1/rff/ordered_join/$txt" ]|| ! grep -q "beluga-problem_$SLURM_ARRAY_TASK_ID" "../PL-results/differentEG/alt-bfws1/rff/ordered_join/$txt" || ! grep -q "Plan length" "../PL-results/differentEG/alt-bfws1/rff/ordered_join/$txt" ; then
-echo $SLURM_ARRAY_TASK_ID
-/usr/bin/time -a -o ../PL-results/differentEG/alt-bfws1/rff/ordered_join/$SLURM_ARRAY_TASK_ID.txt -v ../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s alt-bfws1 -e rff -g ordered_join --translator-output-file ../PL-results/differentEG/alt-bfws1/rff/ordered_join/$SLURM_ARRAY_TASK_ID.lifted --time-limit 1800 > ../PL-results/differentEG/alt-bfws1/rff/ordered_join/$SLURM_ARRAY_TASK_ID.txt
-fi
-mkdir -p ../PL-results/differentEG/alt-bfws1/rff/full_reducer
-if [ ! -f "../PL-results/differentEG/alt-bfws1/rff/full_reducer/$txt" ]|| ! grep -q "beluga-problem_$SLURM_ARRAY_TASK_ID" "../PL-results/differentEG/alt-bfws1/rff/full_reducer/$txt" || ! grep -q "Plan length" "../PL-results/differentEG/alt-bfws1/rff/full_reducer/$txt" ; then
-echo $SLURM_ARRAY_TASK_ID
-/usr/bin/time -a -o ../PL-results/differentEG/alt-bfws1/rff/full_reducer/$SLURM_ARRAY_TASK_ID.txt -v ../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s alt-bfws1 -e rff -g full_reducer --translator-output-file ../PL-results/differentEG/alt-bfws1/rff/full_reducer/$SLURM_ARRAY_TASK_ID.lifted --time-limit 1800 > ../PL-results/differentEG/alt-bfws1/rff/full_reducer/$SLURM_ARRAY_TASK_ID.txt
-fi
-mkdir -p ../PL-results/differentEG/alt-bfws1/rff/yannakakis
-if [ ! -f "../PL-results/differentEG/alt-bfws1/rff/yannakakis/$txt" ]|| ! grep -q "beluga-problem_$SLURM_ARRAY_TASK_ID" "../PL-results/differentEG/alt-bfws1/rff/yannakakis/$txt" || ! grep -q "Plan length" "../PL-results/differentEG/alt-bfws1/rff/yannakakis/$txt" ; then
-echo $SLURM_ARRAY_TASK_ID
-/usr/bin/time -a -o ../PL-results/differentEG/alt-bfws1/rff/yannakakis/$SLURM_ARRAY_TASK_ID.txt -v ../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s alt-bfws1 -e rff -g yannakakis --translator-output-file ../PL-results/differentEG/alt-bfws1/rff/yannakakis/$SLURM_ARRAY_TASK_ID.lifted --time-limit 1800 > ../PL-results/differentEG/alt-bfws1/rff/yannakakis/$SLURM_ARRAY_TASK_ID.txt
-fi
+echo $SLURM_ARRAY_TASK_ID  ../PL-results/differentEG/alt-bfws1/rff/join
+echo $SLURM_ARRAY_TASK_ID  ../PL-results/differentEG/alt-bfws1/rff/ordered_join
+echo $SLURM_ARRAY_TASK_ID  ../PL-results/differentEG/alt-bfws1/rff/full_reducer
+echo $SLURM_ARRAY_TASK_ID  ../PL-results/differentEG/alt-bfws1/rff/yannakakis
