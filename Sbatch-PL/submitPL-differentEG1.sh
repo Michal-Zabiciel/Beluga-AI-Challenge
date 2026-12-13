@@ -2,7 +2,7 @@
 #SBATCH --job-name=differentS-1
 #SBATCH --output=differentS-1.out
 #SBATCH --error=differentS-1.err
-#SBATCH --time=048:30:00
+#SBATCH --time=04:30:00
 #SBATCH --partition=small-short
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
