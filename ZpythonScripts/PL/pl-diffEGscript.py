@@ -18,17 +18,17 @@ for solvedInstance in os.scandir("../../FD-5/pl-output-11-8"):
         if "Total time" in x:
             time = x.split(" ")[-1]
 
-    if solutionFound and time != 0.0 and float(time) < 3600:
+    if solutionFound and time != 0.0:
         indexes.append(solvedInstance.path.split("/")[-1].replace(".txt", ""))
         
 
 x = 1
-time = "03:00:00"
-timeLimit = "2400"
+time = "09:00:00"
+timeLimit = "7200"
 script = open("../../Sbatch-PL/submitPL-differentEG" + str(x) + ".sh", "w")
 script2 = open("../../Sbatch-PL/submitPL-differentEG2" + str(x) + ".sh", "w")
 partition = "small-short"
-mem = "12G"
+mem = "6G"
 output_directory="../PL-results/differentEG"
 
 script.write("#!/bin/bash\n")
@@ -84,7 +84,7 @@ for algorithm in algorithms:
     for generator in generators:
         script2.write(f"mkdir -p {output_directory}/{algorithm}/{evaluator}/{generator}\n")
         script2.write(f"if [ ! -f \"{output_directory}/{algorithm}/{evaluator}/{generator}/$txt\" ]|| ! grep -q \"beluga-problem_$SLURM_ARRAY_TASK_ID\" \"{output_directory}/{algorithm}/{evaluator}/{generator}/$txt\" || ! grep -q \"Plan length\" \"{output_directory}/{algorithm}/{evaluator}/{generator}/$txt\" ; then\n")
-        script.write(f"echo $SLURM_ARRAY_TASK_ID  {output_directory}/{algorithm}/{evaluator}/{generator}\n")
+        script2.write(f"echo $SLURM_ARRAY_TASK_ID  {output_directory}/{algorithm}/{evaluator}/{generator}\n")
         script2.write(f"/usr/bin/time -a -o {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.txt -v ")
         script2.write(f"../powerlifted/./powerlifted.py -i ../problem-instances-stripped/$SLURM_ARRAY_TASK_ID.pddl -s {algorithm} -e {evaluator} -g {generator} --translator-output-file {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.lifted --time-limit {timeLimit} > {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.txt\n")
         script2.write(f"fi\n")
