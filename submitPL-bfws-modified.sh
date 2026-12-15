@@ -3,7 +3,7 @@
 #SBATCH --output=bfws2-1.out
 #SBATCH --error=bfws2-1.err
 #SBATCH --time=01:30:00
-#SBATCH --partition=debug
+#SBATCH --partition=small-short
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem-per-cpu=20G
