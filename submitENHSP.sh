@@ -2,17 +2,17 @@
 #SBATCH --job-name=enhsp
 #SBATCH --output=enhsp.out
 #SBATCH --error=enhsp.err
-#SBATCH --time=00:30:00
+#SBATCH --time=01:05:00
 #SBATCH --partition=small-short
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=50G
-#SBATCH --array=59,107,210,175,262,250,191,257,140,4,10,135,124,123,156,73,187,163,46,208,206,111,199,223,258,190,63,89,49,35,96,186,181,247,159,203,95,44,166,153,76,185,78,6,12,137,252,194,60,8,142,260,84,267,20,179,237,70,242,42,112,30,104,54,261,192,143,253,7,136,13,68,%50
+#SBATCH --array=25,210,81,265,86,196,250,65,149,222,123,234,248,74,48,133,18,141,251,218,108,174,106,23,24,117,162,157,186,240,150,235,188,168,38,92,182,128,126,139,67,177,83,27,102,215,105,212,179,79,152,245,183,45,160,205,115,169,213,178,268,266,82,228,66,61,138,0,131,%50
 module load apptainer
 input="$SLURM_ARRAY_TASK_ID.sas"
 txt="$SLURM_ARRAY_TASK_ID.txt"
 mkdir -p ./ENHSP-results/sat-hmrphj 
 cd ENHSP-Public
 	echo solving $SLURM_ARRAY_TASK_ID
-	apptainer exec ../containers/enhsp-time.sif /usr/bin/time -a -o ../ENHSP-results/sat-hmrphj/$SLURM_ARRAY_TASK_ID.txt -v java -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddl -planner sat-hmrphj > ../ENHSP-results/sat-hmrphj/$SLURM_ARRAY_TASK_ID.txt 
+	apptainer exec ../enhsp.sif /usr/bin/time -a -o ../ENHSP-results/sat-hmrphj/$SLURM_ARRAY_TASK_ID.txt -v java -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddl -planner sat-hmrphj > ../ENHSP-results/sat-hmrphj/$SLURM_ARRAY_TASK_ID.txt 
 cd ..
