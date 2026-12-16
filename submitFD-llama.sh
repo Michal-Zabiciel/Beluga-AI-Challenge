@@ -18,7 +18,7 @@ input="$SLURM_ARRAY_TASK_ID.sas"
 txt="$SLURM_ARRAY_TASK_ID.txt"
 if [ ! -f $SLURM_ARRAY_TASK_ID.txt ] || ! grep -q "Solution found" "$SLURM_ARRAY_TASK_ID.txt" ; then
 	echo solving $SLURM_ARRAY_TASK_ID
-	apptainer exec ../../containers/fd-time.sif /usr/bin/time -a - o  $SLURM_ARRAY_TASK_ID.txt -v ../../fast-downward-26.6/./fast-downward.py --plan-file ../fd-plans-12-16/$SLURM_ARRAY_TASK_ID --alias seq-sat-lama-2011 --search-time-limit 18000 --search-memory-limit  50000  /sharedscratch/mz93/FD-5/sas/$SLURM_ARRAY_TASK_ID.sas > $SLURM_ARRAY_TASK_ID.txt 
+	/usr/bin/time -a -o  $SLURM_ARRAY_TASK_ID.txt -v ../../fast-downward-26.6/./fast-downward.py --plan-file ../fd-plans-12-16/$SLURM_ARRAY_TASK_ID --alias seq-sat-lama-2011 --search-time-limit 18000 --search-memory-limit  50000  /sharedscratch/mz93/FD-5/sas/$SLURM_ARRAY_TASK_ID.sas > $SLURM_ARRAY_TASK_ID.txt 
 else
 	echo not solving $SLURM_ARRAY_TASK_ID
 fi

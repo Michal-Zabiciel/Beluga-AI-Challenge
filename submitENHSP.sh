@@ -14,5 +14,5 @@ txt="$SLURM_ARRAY_TASK_ID.txt"
 mkdir -p ./ENHSP-results/sat-hmrphj 
 cd ENHSP-Public
 	echo solving $SLURM_ARRAY_TASK_ID
-	apptainer exec ../enhsp.sif /usr/bin/time -a -o ../ENHSP-results/sat-hmrphj/$SLURM_ARRAY_TASK_ID.txt -v java -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddl -planner sat-hmrphj > ../ENHSP-results/sat-hmrphj/$SLURM_ARRAY_TASK_ID.txt 
+	apptainer exec ../containers/enhsp-time.sif /usr/bin/time -a -o ../ENHSP-results/sat-hmrphj/$SLURM_ARRAY_TASK_ID.txt -v java -jar enhsp-dist/enhsp.jar  -o ../problem-instances-numeric/domain.pddl -f ../problem-instances-numeric/$SLURM_ARRAY_TASK_ID.pddl -planner sat-hmrphj > ../ENHSP-results/sat-hmrphj/$SLURM_ARRAY_TASK_ID.txt 
 cd ..
