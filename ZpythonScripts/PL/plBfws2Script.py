@@ -60,16 +60,16 @@ for file in os.scandir(inputPath):
         if "Iteration finished correctly." in x:
             exitCode = 0
 
-    if exitCode != 0 and peakMemory < 200000000:
-        indexes.append(filename)
+    #if exitCode == 0 or peakMemory < 200000000:
+        #indexes.append(filename)
 
-    if runOutOfTime and int(timeLimit) < 36000:
-        indexes.append(filename)
-    
+    #if runOutOfTime and int(timeLimit) < 36000:
+        #indexes.append(filename)
+    indexes.append(filename)
             
     f.close() 
 
-for domainFile in os.scandir("../../problem-instances-stripped"):
+'''for domainFile in os.scandir("../../problem-instances-stripped"):
     path = domainFile.path #os.fsdecode(file)
     f = open(path)
     filename = (path.split("/")[-1]).split(".")[0]
@@ -79,40 +79,40 @@ for domainFile in os.scandir("../../problem-instances-stripped"):
 
     if filename not in fileNames:
         print("adding index")
-        indexes.append(filename)
+        indexes.append(filename)'''
 
 
 x = 1
-time = "02:00:00"
+time = "02:15:00"
 script = open("../../submitPL-bfws.sh", "w")
-partition = "debug"
-mem = "20G"
-source_directory="./FD-5/pl-pddl-bfws2-hmax-full_reducer"
-output_directory="../pl-t-bfws"
+partition = "small-short"
+mem = "50G"
+output_directory="../PL-results/pl-t-bfws"
 
 
 script.write("#!/bin/bash\n")
-script.write("#SBATCH --job-name=bfws2-" + str(x) + "\n")
-script.write("#SBATCH --output=bfws2-" + str(x) + ".out\n")
-script.write("#SBATCH --error=bfws2-" + str(x) + ".err\n")
+script.write("#SBATCH --job-name=bfws1-" + str(x) + "\n")
+script.write("#SBATCH --output=bfws1-" + str(x) + ".out\n")
+script.write("#SBATCH --error=bfws1-" + str(x) + ".err\n")
 script.write("#SBATCH --time=" + time + "\n")
 script.write("#SBATCH --partition=" + partition +"\n")
 script.write("#SBATCH --ntasks=1\n")
 script.write("#SBATCH --cpus-per-task=1\n")
-script.write("#SBATCH --mem-per-cpu=" + mem + "\n")
+script.write("#SBATCH --mem=" + mem + "\n")
 array = "#SBATCH --array="
 for i in indexes:
     array = array + i + ","
 array = array[0:-1]
 script.write(f"{array}%50\n")
 
-algorithm = "bfws2"
+algorithm = "bfws1"
 evaluator = "hmax"
 generator = "full_reducer"
 
-script.write("mkdir -p " + output_directory + "\n")
 script.write("cd powerlifted\n")
+script.write(f"mkdir -p {output_directory}/{algorithm}/{evaluator}/{generator} \n")
 script.write("input=\"$SLURM_ARRAY_TASK_ID.pddl\"\n")
 script.write("txt=\"$SLURM_ARRAY_TASK_ID.txt\"\n")
 script.write(f"echo $input\n")
-script.write(f"./powerlifted.py -i ../problem-instances-stripped/$input -s {algorithm} -e {evaluator} -g {generator} --translator-output-file ../PL-results/pl-t-bfws/$SLURM_ARRAY_TASK_ID --time-limit 36000 > ../PL-results/pl-t-bfws/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.txt\n")
+script.write(f"/usr/bin/time -a -o {output_directory}/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.txt -v ")
+script.write(f"./powerlifted.py -i ../problem-instances-stripped/$input -s {algorithm} -e {evaluator} -g {generator} --translator-output-file {output_directory}/$SLURM_ARRAY_TASK_ID --time-limit 7200 > ../PL-results/pl-t-bfws/{algorithm}/{evaluator}/{generator}/$SLURM_ARRAY_TASK_ID.txt\n")

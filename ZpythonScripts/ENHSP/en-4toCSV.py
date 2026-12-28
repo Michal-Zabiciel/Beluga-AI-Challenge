@@ -18,8 +18,7 @@ timeLimits = []
 interestingAlgorithms = ["sat-hmrphj"]
 
 inputPath = "../../ENHSP-results"
-outputPath = "../../ZcsvFiles/en-hmrphj-12-01.csv"
-# For each algorithm in input directory
+outputPath = "../../ZcsvFiles/ENHSP/en-hmrphj-12-27.csv"
 for algorithm_folder in os.scandir(inputPath):
     path = algorithm_folder.path #os.fsdecode(file)
     print(path)
@@ -76,6 +75,8 @@ for algorithm_folder in os.scandir(inputPath):
                 xA = x.split(":")[-1].replace("\n", "")
             if "|A|" in x:                
                 a = x.split(":")[-1].replace("\n", "")
+            if "Maximum resident set size (kbytes):" in x:
+                results[filename][algorithm]["Memory used \\time (kB)"] = x.split(":")[-1].replace("\n","").replace(" ", "")
 
             
         results[filename][algorithm]["Expanded Nodes"] = expandedNodes
@@ -99,7 +100,8 @@ with open(outputPath, 'w', newline='') as csvfile:
         "Grounding Time",
         "|F|",
         "|X|",
-        "|A|"
+        "|A|",
+        "Memory used \\time (kB)"
         ]
 
 
