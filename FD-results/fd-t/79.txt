@@ -1,0 +1,91 @@
+INFO     planner time limit: None
+INFO     planner memory limit: None
+
+INFO     Running translator.
+INFO     translator stdin: None
+INFO     translator time limit: 5000s
+INFO     translator memory limit: 50000 MB
+INFO     translator command line string: /usr/bin/python3 -m fast_downward.translate problem-instances-stripped/domain.pddl problem-instances-stripped/79.pddl --sas-file /sharedscratch/mz93/FD-translations/79.sas
+Parsing...
+Parsing: [0.010s CPU, 0.023s wall-clock]
+Normalizing task... [0.000s CPU, 0.000s wall-clock]
+Instantiating...
+Generating Datalog program... [0.000s CPU, 0.002s wall-clock]
+Normalizing Datalog program...
+Normalizing Datalog program: [0.010s CPU, 0.004s wall-clock]
+Preparing model... [0.000s CPU, 0.006s wall-clock]
+Generated 150 rules.
+Computing model... [172.930s CPU, 173.472s wall-clock]
+15996671 relevant atoms
+5369680 auxiliary atoms
+21366351 final queue length
+93112495 total queue pushes
+Completing instantiation... [563.230s CPU, 565.061s wall-clock]
+Instantiating: [742.950s CPU, 745.350s wall-clock]
+Computing fact groups...
+Finding invariants...
+30 initial candidates
+Finding invariants: [23.510s CPU, 23.592s wall-clock]
+Checking invariant weight... [0.000s CPU, 0.001s wall-clock]
+Instantiating groups... [0.030s CPU, 0.029s wall-clock]
+Collecting mutex groups... [0.010s CPU, 0.006s wall-clock]
+Choosing groups...
+19294 uncovered facts
+Choosing groups: [0.010s CPU, 0.007s wall-clock]
+Building translation key... [0.040s CPU, 0.045s wall-clock]
+Computing fact groups: [23.740s CPU, 23.821s wall-clock]
+Building STRIPS to SAS dictionary... [0.020s CPU, 0.014s wall-clock]
+Building dictionary for full mutex groups... [0.010s CPU, 0.012s wall-clock]
+Building mutex information...
+Building mutex information: [0.010s CPU, 0.012s wall-clock]
+Translating task...
+Processing axioms...
+Simplifying axioms... [0.000s CPU, 0.000s wall-clock]
+Translator axioms removed by simplifying: 0
+Processing axioms: [17.990s CPU, 18.057s wall-clock]
+
+Translator ran out of memory, traceback:
+===============================================================================
+Traceback (most recent call last):
+  File "/home/mz93/Beluga-AI-Challenge/fast-downward-26.6/builds/release/bin/fast_downward/translate/__main__.py", line 37, in <module>
+    main()
+  File "/home/mz93/Beluga-AI-Challenge/fast-downward-26.6/builds/release/bin/fast_downward/translate/main.py", line 708, in main
+    sas_task = pddl_to_sas(task)
+  File "/home/mz93/Beluga-AI-Challenge/fast-downward-26.6/builds/release/bin/fast_downward/translate/main.py", line 583, in pddl_to_sas
+    sas_task = translate_task(
+  File "/home/mz93/Beluga-AI-Challenge/fast-downward-26.6/builds/release/bin/fast_downward/translate/main.py", line 502, in translate_task
+    return sas_tasks.SASTask(variables, mutexes, init, goal,
+  File "/home/mz93/Beluga-AI-Challenge/fast-downward-26.6/builds/release/bin/fast_downward/translate/sas_tasks.py", line 34, in __init__
+    self.operators = sorted(operators, key=lambda op: (
+  File "/home/mz93/Beluga-AI-Challenge/fast-downward-26.6/builds/release/bin/fast_downward/translate/sas_tasks.py", line 34, in <lambda>
+    self.operators = sorted(operators, key=lambda op: (
+MemoryError
+===============================================================================
+translate exit code: 20
+
+Driver aborting after translate
+INFO     Planner time: 1241.80s
+Command exited with non-zero status 20
+	Command being timed: "./fast-downward-26.6/./fast-downward.py --translate --sas-file /sharedscratch/mz93/FD-translations/79.sas --translate-time-limit 5000 --translate-memory-limit 50000 ./problem-instances-stripped/79.pddl"
+	User time (seconds): 1201.68
+	System time (seconds): 40.14
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 20:45.95
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 51169788
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 13056136
+	Voluntary context switches: 39
+	Involuntary context switches: 3709
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 20

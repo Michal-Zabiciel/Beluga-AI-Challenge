@@ -15,4 +15,4 @@ txt="$SLURM_ARRAY_TASK_ID.txt"
 pddl="$SLURM_ARRAY_TASK_ID.pddl"
 plan="$SLURM_ARRAY_TASK_ID.plan"
 echo solving $SLURM_ARRAY_TASK_ID
-apptainer exec ../bfws-time.sif /usr/bin/time -a -o ./BFWS-Public/FD/bfws_anytime_fd_singularity/output/$txt -v python3 ./BFWS-public/fd-version/bfws_anytime_fd_singularity.py ./problem-instances-stripped/domain.pddl ./problem-instances-stripped/$pddl ./BFWS-Public/FD/bfws_anytime_fd_singularity/plans/$plan > ./BFWS-Public/FD/bfws_anytime_fd_singularity/output/$txt 
+apptainer exec containers/bfws-time.sif /usr/bin/time -a -o ./BFWS-Public/FD/bfws_anytime_fd_singularity/output/$txt -v python3 ./BFWS-public/fd-version/bfws_anytime_fd_singularity.py ./problem-instances-stripped/domain.pddl ./problem-instances-stripped/$pddl ./BFWS-Public/FD/bfws_anytime_fd_singularity/plans/$plan > ./BFWS-Public/FD/bfws_anytime_fd_singularity/output/$txt 
