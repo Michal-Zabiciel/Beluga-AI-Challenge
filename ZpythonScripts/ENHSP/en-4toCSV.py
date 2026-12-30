@@ -18,7 +18,7 @@ timeLimits = []
 interestingAlgorithms = ["sat-hmrphj"]
 
 inputPath = "../../ENHSP-results"
-outputPath = "../../ZcsvFiles/ENHSP/en-hmrphj-12-27.csv"
+outputPath = "../../ZcsvFiles/ENHSP/hmrphj.csv"
 for algorithm_folder in os.scandir(inputPath):
     path = algorithm_folder.path #os.fsdecode(file)
     print(path)
@@ -49,7 +49,7 @@ for algorithm_folder in os.scandir(inputPath):
         planningTime = "N/A"
         foundPlan = "False"
         groundTime = "N/A"
-        f = "N/A"
+        f = "not grounded"
         xA = "N/A"
         a = "N/A"
         

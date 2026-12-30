@@ -3,7 +3,6 @@ import os
 import re
 
 commands = ["DUAL-BFWS", "DUAL-C-BFWS", "BFWS-f5", "BFWS-f5-initstate-relevant", "BFWS-f5-landmarks", "BFWS-goalcount-only", "k-BFWS"]
-commands = ["DUAL-BFWS", "DUAL-C-BFWS", "BFWS-f5-initstate-relevant", "BFWS-f5-landmarks", "BFWS-goalcount-only", "k-BFWS"]
 
 for command in commands:
     count = 0
@@ -42,7 +41,6 @@ for command in commands:
             if "Plan found with cost: NOTFOUND" in x:
                 solutionFound = "NOTFOUND"
                 print("NOTFOUND")
-                continue
             if "Plan found with cost:" in x:
                 solutionFound = True
                 count = count + 1

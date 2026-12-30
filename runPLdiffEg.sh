@@ -1,0 +1,25 @@
+#!/bin/bash
+sbatch ./Sbatch-PL/s-alt-bfws1-add-join.sh
+sbatch ./Sbatch-PL/s-alt-bfws1-add-ordered_join.sh
+sbatch ./Sbatch-PL/s-alt-bfws1-add-full_reducer.sh
+sbatch ./Sbatch-PL/s-alt-bfws1-add-yannakakis.sh
+sbatch ./Sbatch-PL/s-alt-bfws1-rff-join.sh
+sbatch ./Sbatch-PL/s-alt-bfws1-rff-ordered_join.sh
+sbatch ./Sbatch-PL/s-alt-bfws1-rff-full_reducer.sh
+sbatch ./Sbatch-PL/s-alt-bfws1-rff-yannakakis.sh
+sbatch ./Sbatch-PL/s-alt-bfws2-add-join.sh
+sbatch ./Sbatch-PL/s-alt-bfws2-add-ordered_join.sh
+sbatch ./Sbatch-PL/s-alt-bfws2-add-full_reducer.sh
+sbatch ./Sbatch-PL/s-alt-bfws2-add-yannakakis.sh
+sbatch ./Sbatch-PL/s-alt-bfws2-rff-join.sh
+sbatch ./Sbatch-PL/s-alt-bfws2-rff-ordered_join.sh
+sbatch ./Sbatch-PL/s-alt-bfws2-rff-full_reducer.sh
+sbatch ./Sbatch-PL/s-alt-bfws2-rff-yannakakis.sh
+sbatch ./Sbatch-PL/s-bfws1-hmax-join.sh
+sbatch ./Sbatch-PL/s-bfws1-hmax-ordered_join.sh
+sbatch ./Sbatch-PL/s-bfws1-hmax-full_reducer.sh
+sbatch ./Sbatch-PL/s-bfws1-hmax-yannakakis.sh
+sbatch ./Sbatch-PL/s-bfws2-hmax-join.sh
+sbatch ./Sbatch-PL/s-bfws2-hmax-ordered_join.sh
+sbatch ./Sbatch-PL/s-bfws2-hmax-full_reducer.sh
+sbatch ./Sbatch-PL/s-bfws2-hmax-yannakakis.sh

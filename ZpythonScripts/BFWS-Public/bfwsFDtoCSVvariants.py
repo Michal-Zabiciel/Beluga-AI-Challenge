@@ -3,19 +3,15 @@ import os
 import re
 
 
-#commands = ["bfws-bfws_f5", "bfws-bfws_f5_anytime_fd_singularity", "bfws-bfws_anytime_fd_singularity"]
-commands = ["bfws-bfws"]
+commands = ["bfws", "bfws_f5", "bfws_f5_anytime_fd_singularity", "bfws_anytime_fd_singularity"]
 
 for command in commands:
     count = 0
-    inputPath = f"../../BFWS-Public/FD/{command}/output-time-modified"
-    outputPath2 = f"../../ZcsvFiles/BFWS-Public/FD/bfws-fd-{command}-modified-12-12.csv"
+    inputPath = f"../../BFWS-Public/FD/{command}/output"
+    outputPath2 = f"../../ZcsvFiles/BFWS-Public/FD/bfws-fd-{command}.csv"
     fileNames = []
     solutionFounds = []
-    timeLimits = []
-    memoryLimits = []
     searchTimes = []
-    peakMemorys = []
     deterministicActions = []
     relevantAtoms = []
     memorysUsed = []
@@ -23,7 +19,7 @@ for command in commands:
     memoryLimits = []
   
     for file in os.scandir(inputPath):
-        path = file.path #os.fsdecode(file)
+        path = file.path
         f = open(path)
 
         filename = (path.split("/")[-1]).split(".")[0]
@@ -33,14 +29,10 @@ for command in commands:
         timeLimit = "None"
         memoryLimit = "None"
         searchTime = 0.0
-        peakMemory = 0
         deterministicAction = 0
         relevantAtom = 0
         memoryUsed = 0.0
         memoryUsedTime = 0.0
-        memoryLimit = 0
-        if filename == "25":
-            print("hello")
         for x in f:
             if "Plan found with cost: NOTFOUND" in x:
                 solutionFound = "NOTFOUND"
@@ -58,9 +50,6 @@ for command in commands:
             if "batch" in x:
                 match = re.search(r'(\d+)K', x)
                 matchCorrect = re.search(r'_' + re.escape(filename) + r'(\+|\.[^\s]+)?\s', x)
-                if filename == 245:
-                    print(x)
-                    print(match)
                 if match is not None and matchCorrect is not None:
                     memoryUsed = float(match.group(1))
             if "bfws-" in x:
@@ -68,8 +57,6 @@ for command in commands:
                 if match is not None:
                     memoryLimit = float(match.group(1))
             if "Maximum resident set size (kbytes):" in x:
-                if filename == "25":
-                    print(x.split(":")[-1].replace("\n","").replace(" ", ""))
                 memoryUsedTime = x.split(":")[-1].replace("\n","").replace(" ", "")
                 
                 
