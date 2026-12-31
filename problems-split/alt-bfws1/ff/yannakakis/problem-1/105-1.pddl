@@ -74,14 +74,6 @@
 		jig0023 - jig
 		jig0024 - jig
 		jig0025 - jig
-		jig0026 - jig
-		jig0027 - jig
-		jig0028 - jig
-		jig0029 - jig
-		jig0030 - jig
-		jig0031 - jig
-		jig0032 - jig
-		jig0033 - jig
 		typeA - type
 		typeB - type
 		typeC - type
@@ -544,30 +536,6 @@
 		(is_type jig0025 typeB)
 		(size jig0025 n11)
 		(empty-size jig0025 n08)
-		(is_type jig0026 typeB)
-		(size jig0026 n11)
-		(empty-size jig0026 n08)
-		(is_type jig0027 typeC)
-		(size jig0027 n18)
-		(empty-size jig0027 n09)
-		(is_type jig0028 typeC)
-		(size jig0028 n18)
-		(empty-size jig0028 n09)
-		(is_type jig0029 typeC)
-		(size jig0029 n18)
-		(empty-size jig0029 n09)
-		(is_type jig0030 typeC)
-		(size jig0030 n18)
-		(empty-size jig0030 n09)
-		(is_type jig0031 typeC)
-		(size jig0031 n18)
-		(empty-size jig0031 n09)
-		(is_type jig0032 typeC)
-		(size jig0032 n18)
-		(empty-size jig0032 n09)
-		(is_type jig0033 typeD)
-		(size jig0033 n25)
-		(empty-size jig0033 n18)
 		; hangars:
 		(empty hangar1)
 		(empty hangar2)
@@ -646,32 +614,24 @@
 		(next_unload jig0025 dummy-jig)
 		; Flight: beluga12
 		; 0: jig0026
-		(next_unload jig0026 dummy-jig)
 		; Flight: beluga13
 		; No jigs
 		; Flight: beluga14
 		; 0: jig0027 1: jig0028
-		(next_unload jig0027 jig0028)
-		(next_unload jig0028 dummy-jig)
 		; Flight: beluga15
 		; 0: jig0029
-		(next_unload jig0029 dummy-jig)
 		; Flight: beluga16
 		; No jigs
 		; Flight: beluga17
 		; No jigs
 		; Flight: beluga18
 		; 0: jig0030
-		(next_unload jig0030 dummy-jig)
 		; Flight: beluga19
 		; 0: jig0031
-		(next_unload jig0031 dummy-jig)
 		; Flight: beluga20
 		; 0: jig0032
-		(next_unload jig0032 dummy-jig)
 		; Flight: beluga21
 		; 0: jig0033
-		(next_unload jig0033 dummy-jig)
 		; Outgoing jigs load order:
 		; Finished Flights
 		; No already completely finished Flights
@@ -738,9 +698,7 @@
 		(next_deliver jig0016 jig0020)
 		(next_deliver jig0020 jig0022)
 		(next_deliver jig0022 jig0023)
-		(next_deliver jig0023 jig0026)
-		(next_deliver jig0026 jig0029)
-		(next_deliver jig0029 dummy-jig)
+		(next_deliver jig0023 dummy-jig)
 		; Production line: pl1
 		; 0: jig0006 1: jig0009 2: jig0011 3: jig0012 4: jig0019 5: jig0015 6: jig0018 7: jig0021 8: jig0025 9: jig0028 10: jig0027 11: jig0024
 		(to_deliver jig0006 pl1)
@@ -752,38 +710,30 @@
 		(next_deliver jig0015 jig0018)
 		(next_deliver jig0018 jig0021)
 		(next_deliver jig0021 jig0025)
-		(next_deliver jig0025 jig0028)
-		(next_deliver jig0028 jig0027)
-		(next_deliver jig0027 jig0024)
-		(next_deliver jig0024 dummy-jig)
+		(next_deliver jig0025 dummy-jig)
 		; Action cost:
 		(= (total-cost ) 0)
 	)
   (:goal (and
 		; All jigs empty (order defined by production schedule)
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
+		(empty jig0008)
+		(empty jig0004)
+		(empty jig0005)
+		(empty jig0017)
+		(empty jig0003)
+		(empty jig0016)
+		(empty jig0020)
+		(empty jig0022)
+		(empty jig0023)
+		(empty jig0006)
+		(empty jig0009)
+		(empty jig0011)
+		(empty jig0012)
+		(empty jig0019)
+		(empty jig0015)
+		(empty jig0018)
+		(empty jig0021)
+		(empty jig0025)
 		; all Belugas fully unloaded:
 		(to_unload dummy-jig beluga1)
 		(to_unload dummy-jig beluga2)

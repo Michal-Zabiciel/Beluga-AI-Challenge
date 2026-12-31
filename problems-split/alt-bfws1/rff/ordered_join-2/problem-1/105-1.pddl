@@ -78,10 +78,6 @@
 		jig0027 - jig
 		jig0028 - jig
 		jig0029 - jig
-		jig0030 - jig
-		jig0031 - jig
-		jig0032 - jig
-		jig0033 - jig
 		typeA - type
 		typeB - type
 		typeC - type
@@ -556,18 +552,6 @@
 		(is_type jig0029 typeC)
 		(size jig0029 n18)
 		(empty-size jig0029 n09)
-		(is_type jig0030 typeC)
-		(size jig0030 n18)
-		(empty-size jig0030 n09)
-		(is_type jig0031 typeC)
-		(size jig0031 n18)
-		(empty-size jig0031 n09)
-		(is_type jig0032 typeC)
-		(size jig0032 n18)
-		(empty-size jig0032 n09)
-		(is_type jig0033 typeD)
-		(size jig0033 n25)
-		(empty-size jig0033 n18)
 		; hangars:
 		(empty hangar1)
 		(empty hangar2)
@@ -662,16 +646,12 @@
 		; No jigs
 		; Flight: beluga18
 		; 0: jig0030
-		(next_unload jig0030 dummy-jig)
 		; Flight: beluga19
 		; 0: jig0031
-		(next_unload jig0031 dummy-jig)
 		; Flight: beluga20
 		; 0: jig0032
-		(next_unload jig0032 dummy-jig)
 		; Flight: beluga21
 		; 0: jig0033
-		(next_unload jig0033 dummy-jig)
 		; Outgoing jigs load order:
 		; Finished Flights
 		; No already completely finished Flights
