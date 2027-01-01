@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=plSpli-alt-bfws1-add-full_reducer1
+#SBATCH --job-name=plSpli-alt-bfws1-add-full_reducer
 #SBATCH --output=plSpli-alt-bfws1-add-full_reducer.out
 #SBATCH --error=plSpli-alt-bfws1-add-full_reducer.err
 #SBATCH --time=4:05:00

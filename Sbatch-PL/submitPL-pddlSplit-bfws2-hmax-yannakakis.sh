@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=plSpli-bfws2-hmax-yannakakis1
+#SBATCH --job-name=plSpli-bfws2-hmax-yannakakis
 #SBATCH --output=plSpli-bfws2-hmax-yannakakis.out
 #SBATCH --error=plSpli-bfws2-hmax-yannakakis.err
 #SBATCH --time=4:05:00
@@ -7,7 +7,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=50G
-#SBATCH --array=142,68,252,194,139,13,137,66,212,105,179,54,215,267,260,177,30,166,45,203,42,168,70,185,128,153,4,20,261,266,27,84,213,104,83,131,67,60,136,253,138,12,228,143,192,245,183,152,78,242,237,76,115,92,44,95,38,112,160,187,156,6,234,123,8,124,96,111,206,163,49,35,208,89,265,24,23,262,175,210,107,63,135,140,191,257,250,48,117,46,188,73,159,74,181,247,7,186,240,157,10,141,190,133,258,199,223,81,108,174,59,218%100
+#SBATCH --array=235,106,251,248,222,178,169,205,25,86%100
 cd powerlifted
 mkdir -p ../problems-split/secondPipeline/bfws2/hmax/yannakakis 
 mkdir -p ../problems-split/secondPipeline/bfws2/hmax/yannakakis/problem-1/

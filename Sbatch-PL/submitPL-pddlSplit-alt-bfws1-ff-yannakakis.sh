@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=plSpli-alt-bfws1-ff-yannakakis1
+#SBATCH --job-name=plSpli-alt-bfws1-ff-yannakakis
 #SBATCH --output=plSpli-alt-bfws1-ff-yannakakis.out
 #SBATCH --error=plSpli-alt-bfws1-ff-yannakakis.err
 #SBATCH --time=4:05:00

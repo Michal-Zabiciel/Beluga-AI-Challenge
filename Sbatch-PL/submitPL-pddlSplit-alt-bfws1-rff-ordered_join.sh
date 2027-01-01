@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=plSpli-alt-bfws1-rff-ordered_join1
+#SBATCH --job-name=plSpli-alt-bfws1-rff-ordered_join
 #SBATCH --output=plSpli-alt-bfws1-rff-ordered_join.out
 #SBATCH --error=plSpli-alt-bfws1-rff-ordered_join.err
 #SBATCH --time=4:05:00
